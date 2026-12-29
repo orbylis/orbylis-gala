@@ -1,10 +1,10 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
-/* Oculus Desktop: tells the family service which app is in front, so that a parent can see what a supervised account
- * used (oculus-desktop/oculus-family). The service decides whose it keeps; without it nothing happens. */
+/* Orbylis Desktop: tells the family service which app is in front, so that a parent can see what a supervised account
+ * used (orbylis/orbylis-family). The service decides whose it keeps; without it nothing happens. */
 public class Gala.UsageReporter : Object {
     /* The service takes silence for longer than a few of these as not knowing */
     private const uint REPEAT_SECONDS = 30;
@@ -76,7 +76,7 @@ public class Gala.UsageReporter : Object {
         last_id = id;
         last_name = name;
         bus.call.begin (
-            "com.oculusdesktop.Family1", "/com/oculusdesktop/Family1", "com.oculusdesktop.Family1", "ReportFocus",
+            "org.orbylis.Family1", "/org/orbylis/Family1", "org.orbylis.Family1", "ReportFocus",
             new Variant ("(ss)", id.replace ("/", "-"), name), null, NO_AUTO_START, -1, null,
             (obj, res) => {
                 try {

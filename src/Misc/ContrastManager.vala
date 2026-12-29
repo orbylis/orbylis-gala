@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Oculus Desktop: oculus-contrast-v1. Tells a client whether light or dark text reads better on a translucent part of
+ * Orbylis Desktop: orbylis-contrast-v1. Tells a client whether light or dark text reads better on a translucent part of
  * its window.
  *
  * When an effect on a window actor paints, the framebuffer holds everything below the window and nothing of the window
@@ -20,7 +20,7 @@ public class Gala.ContrastRegion : Clutter.Effect {
     private const int MIN_WIDTH = 240;
     private const int MIN_HEIGHT = 32;
     private const int MAX_HEIGHT = 64;
-    private const string LAST_SAMPLE = "oculus-contrast-last-sample";
+    private const string LAST_SAMPLE = "orbylis-contrast-last-sample";
     private const int SAMPLE_SIZE = 8;
     private const int64 MIN_INTERVAL_US = 250000;
     // The other colour has to be this much better before the text changes, so that it does not flicker
@@ -226,8 +226,8 @@ public class Gala.ContrastRegion : Clutter.Effect {
 }
 
 namespace Gala {
-    private static Oculus.Contrast.ManagerInterface contrast_interface;
-    private static Oculus.Contrast.RegionInterface contrast_region_interface;
+    private static Orbylis.Contrast.ManagerInterface contrast_interface;
+    private static Orbylis.Contrast.RegionInterface contrast_region_interface;
     private static Wl.Global contrast_global;
 
     public void init_contrast (Meta.Context context) {
@@ -239,8 +239,8 @@ namespace Gala {
         contrast_interface = { contrast_destroy, contrast_get_region };
         contrast_region_interface = { contrast_destroy, contrast_set_region, contrast_set_glass };
 
-        contrast_global = Wl.Global.create (wl_disp, ref Oculus.Contrast.ManagerInterface.iface, 1, (client, version, id) => {
-            unowned var resource = client.create_resource (ref Oculus.Contrast.ManagerInterface.iface, (int) version, id);
+        contrast_global = Wl.Global.create (wl_disp, ref Orbylis.Contrast.ManagerInterface.iface, 1, (client, version, id) => {
+            unowned var resource = client.create_resource (ref Orbylis.Contrast.ManagerInterface.iface, (int) version, id);
             resource.set_implementation (&contrast_interface, null, (res) => {});
         });
     }
@@ -249,7 +249,7 @@ namespace Gala {
         resource.destroy ();
     }
 
-    /** What an oculus_contrast_region_v1 object holds. The window can come after the request and go before it. */
+    /** What an orbylis_contrast_region_v1 object holds. The window can come after the request and go before it. */
     private class ContrastObject : GLib.Object {
         private GLib.WeakRef wayland_surface;
         private unowned Wl.Resource? resource;
@@ -263,7 +263,7 @@ namespace Gala {
 
         private void on_foreground (int foreground) {
             if (resource != null) {
-                Oculus.Contrast.send_foreground (resource, foreground);
+                Orbylis.Contrast.send_foreground (resource, foreground);
             }
         }
 
@@ -302,7 +302,7 @@ namespace Gala {
 
     private static void contrast_get_region (Wl.Client client, Wl.Resource resource, uint32 id, Wl.Resource surface_resource) {
         unowned GLib.Object? wayland_surface = surface_resource.get_user_data<GLib.Object> ();
-        unowned var region_resource = client.create_resource (ref Oculus.Contrast.RegionInterface.iface, resource.get_version (), id);
+        unowned var region_resource = client.create_resource (ref Orbylis.Contrast.RegionInterface.iface, resource.get_version (), id);
         var object = new ContrastObject (wayland_surface, region_resource);
         region_resource.set_implementation (&contrast_region_interface, object.ref (), contrast_region_destroyed);
     }

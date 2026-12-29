@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 /** Window and workspace actions of the shell, driven by its keybindings and actions. */
@@ -23,14 +23,14 @@ public class Gala.ShellWindowManagerTest : ShellTestCase {
 
     public override void set_up () {
         // Saved under the old names before the shell starts, which carries them over
-        var saved = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+        var saved = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
         saved.set_strv ("switch-to-workspace-last", { "<Super>F7" });
         saved.set_strv ("move-to-workspace-last", { "<Control><Alt>m" });
 
         base.set_up ();
-        wait_for_name ("com.oculusdesktop.gala");
+        wait_for_name ("org.orbylis.gala");
 
-        var bindings = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+        var bindings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
         bindings.set_strv ("switch-to-workspace-first", { "<Super>Home" });
         bindings.set_strv ("move-to-workspace-first", { "<Control><Alt>j" });
         bindings.set_strv ("cycle-workspaces-next", { "<Super>Page_Down" });
@@ -56,7 +56,7 @@ public class Gala.ShellWindowManagerTest : ShellTestCase {
 
     private void perform (ActionType action) {
         string? error_message;
-        call ("com.oculusdesktop.gala", "/com/oculusdesktop/gala", "com.oculusdesktop.gala.PerformAction",
+        call ("org.orbylis.gala", "/org/orbylis/gala", "org.orbylis.gala.PerformAction",
             new Variant ("(i)", (int) action), out error_message);
         assert_null (error_message);
         settle ();
@@ -136,7 +136,7 @@ public class Gala.ShellWindowManagerTest : ShellTestCase {
     }
 
     private void test_carry_over () {
-        var settings = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+        var settings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
         foreach (unowned var key in new string[] { "switch-to-workspace", "move-to-workspace" }) {
             settings.reset (key + "-end");
             settings.reset (key + "-last");
@@ -225,8 +225,8 @@ public class Gala.ShellWindowManagerTest : ShellTestCase {
 
     private void send_icons (string geometries) {
         string? error_message;
-        call ("com.oculusdesktop.gala.DesktopIntegration", "/com/oculusdesktop/gala/DesktopIntegration",
-            "com.oculusdesktop.gala.DesktopIntegration.SetIconGeometries",
+        call ("org.orbylis.gala.DesktopIntegration", "/org/orbylis/gala/DesktopIntegration",
+            "org.orbylis.gala.DesktopIntegration.SetIconGeometries",
             new Variant.tuple ({ Variant.parse (new VariantType ("a(tiiii)"), geometries) }), out error_message);
         assert_null (error_message);
     }
@@ -242,7 +242,7 @@ public class Gala.ShellWindowManagerTest : ShellTestCase {
     }
 
     private void test_minimize_to_dock () {
-        wait_for_name ("com.oculusdesktop.gala.DesktopIntegration");
+        wait_for_name ("org.orbylis.gala.DesktopIntegration");
         // A window stands in for the Dock: the panel at the bottom
         var dock = shown_window (600, 80);
         ShellClientsManager.get_instance ().set_anchor (dock, BOTTOM);
@@ -287,16 +287,16 @@ public class Gala.ShellWindowManagerTest : ShellTestCase {
     }
 
     private void test_launch_actions () {
-        var behavior = new GLib.Settings ("io.elementary.desktop.wm.behavior");
+        var behavior = new GLib.Settings ("org.orbylis.desktop.wm.behavior");
         fake_program ("run-terminal");
         behavior.set_string ("terminal-action", "run-terminal --new");
-        behavior.set_string ("panel-main-menu-action", "com.oculusdesktop.wingpanel --toggle-indicator=app-launcher");
+        behavior.set_string ("panel-main-menu-action", "org.orbylis.panel --toggle-indicator=app-launcher");
 
         press ({ Clutter.Key.Super_L, Clutter.Key.t });
         wait_for (() => program_log ("run-terminal") == "--new\n");
 
         press ({ Clutter.Key.Super_L, Clutter.Key.F9 });
-        wait_for (() => "--toggle-indicator=app-launcher" in program_log ("com.oculusdesktop.wingpanel"));
+        wait_for (() => "--toggle-indicator=app-launcher" in program_log ("org.orbylis.panel"));
 
         // Without the agent's desktop file the shortcut only says so
         allow_warning ("coding agent launcher is not installed");
@@ -305,7 +305,7 @@ public class Gala.ShellWindowManagerTest : ShellTestCase {
         // And without a terminal, the default terminal key
         allow_warning ("No terminal is installed");
         behavior.reset ("terminal-action");
-        if (new DesktopAppInfo ("com.oculusdesktop.terminal.desktop") == null
+        if (new DesktopAppInfo ("org.orbylis.terminal.desktop") == null
             && Intents.get_default_for_intent ("org.freedesktop.Terminal1", null) == null) {
             press ({ Clutter.Key.Super_L, Clutter.Key.t });
         }

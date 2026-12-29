@@ -5,7 +5,7 @@
  * Authored by: Leonhard Kargl <leo.kargl@proton.me>
  */
 
-[DBus (name = "io.elementary.OSK")]
+[DBus (name = "org.orbylis.OSK")]
 public class Gala.Daemon.OSKService : Object {
     public signal void hide_requested ();
 

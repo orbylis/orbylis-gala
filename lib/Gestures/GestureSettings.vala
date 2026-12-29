@@ -24,7 +24,7 @@ private class Gala.GestureSettings : Object {
     private static GLib.Settings touchpad_settings;
 
     static construct {
-        gala_settings = new GLib.Settings ("io.elementary.desktop.wm.gestures");
+        gala_settings = new GLib.Settings ("org.orbylis.desktop.wm.gestures");
         touchpad_settings = new GLib.Settings ("org.gnome.desktop.peripherals.touchpad");
     }
 

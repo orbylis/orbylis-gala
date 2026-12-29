@@ -1,11 +1,11 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 /** What other programs ask of the shell over D-Bus, and its accessibility aids. */
 public class Gala.ShellServicesTest : ShellTestCase {
-    private const string INTEGRATION = "com.oculusdesktop.gala.DesktopIntegration";
+    private const string INTEGRATION = "org.orbylis.gala.DesktopIntegration";
 
     construct {
         add_test ("applications-and-windows", test_applications);
@@ -26,12 +26,12 @@ public class Gala.ShellServicesTest : ShellTestCase {
         fake_app ("test-client.desktop", "Test Client", "test-client-app", "", "StartupWMClass=GTK Application\n");
         wait_for_name (INTEGRATION);
         wait_for_name ("org.gnome.Shell");
-        wait_for_name ("com.oculusdesktop.gala.BrightnessManager");
+        wait_for_name ("org.orbylis.gala.BrightnessManager");
         sleep (300);
     }
 
     private Variant integration (string method, Variant? parameters = null, out string? error_message = null) {
-        return call (INTEGRATION, "/com/oculusdesktop/gala/DesktopIntegration", INTEGRATION + "." + method,
+        return call (INTEGRATION, "/org/orbylis/gala/DesktopIntegration", INTEGRATION + "." + method,
             parameters, out error_message);
     }
 
@@ -160,7 +160,7 @@ public class Gala.ShellServicesTest : ShellTestCase {
         // Only the panel plugins' service is answered, so be it
         uint name_id = 0;
         var acquired = false;
-        name_id = Bus.own_name (BusType.SESSION, "com.oculusdesktop.PanelPlugins", BusNameOwnerFlags.NONE, null,
+        name_id = Bus.own_name (BusType.SESSION, "org.orbylis.PanelPlugins", BusNameOwnerFlags.NONE, null,
             () => { acquired = true; });
         wait_for (() => acquired);
 
@@ -205,7 +205,7 @@ public class Gala.ShellServicesTest : ShellTestCase {
         emit_system_signal ("/org/freedesktop/login1", "org.freedesktop.login1.Manager", "PrepareForSleep",
             { new Variant.boolean (true) });
         settle ();
-        var path = Path.build_filename (private_root, "data", "com.oculusdesktop.gala", "windowstate.db");
+        var path = Path.build_filename (private_root, "data", "org.orbylis.gala", "windowstate.db");
         assert_true (FileUtils.test (path, FileTest.EXISTS));
         emit_system_signal ("/org/freedesktop/login1/session/dummy", "org.freedesktop.login1.Session", "Unlock");
     }
@@ -289,7 +289,7 @@ public class Gala.ShellServicesTest : ShellTestCase {
     }
 
     private void test_filters () {
-        var settings = new GLib.Settings ("io.elementary.desktop.wm.accessibility");
+        var settings = new GLib.Settings ("org.orbylis.desktop.wm.accessibility");
         var colors = typeof (ColorblindnessCorrectionEffect);
         var monochrome = typeof (MonochromeEffect);
         assert_cmpint (effects (colors) + effects (monochrome), CompareOperator.EQ, 0);
@@ -338,7 +338,7 @@ public class Gala.ShellServicesTest : ShellTestCase {
     }
 
     private void test_zoom () {
-        var bindings = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+        var bindings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
         bindings.set_strv ("zoom-in", { "<Control><Shift>F5" });
         bindings.set_strv ("zoom-out", { "<Control><Shift>F6" });
         sleep (100);
@@ -364,7 +364,7 @@ public class Gala.ShellServicesTest : ShellTestCase {
         assert_true (group.scale_x == 1.0);
 
         // Super and the wheel do the same, when chosen
-        new GLib.Settings ("io.elementary.desktop.wm.behavior").set_enum ("super-scroll-action", 2);
+        new GLib.Settings ("org.orbylis.desktop.wm.behavior").set_enum ("super-scroll-action", 2);
         key_down (Clutter.Key.Super_L);
         scroll (Clutter.ScrollDirection.DOWN);
         scroll (Clutter.ScrollDirection.UP);
@@ -399,17 +399,17 @@ public class Gala.ShellServicesTest : ShellTestCase {
     }
 
     private void test_brightness () {
-        const string NAME = "com.oculusdesktop.gala.BrightnessManager";
+        const string NAME = "org.orbylis.gala.BrightnessManager";
         string? error_message;
-        var reply = call (NAME, "/com/oculusdesktop/gala/BrightnessManager", "org.freedesktop.DBus.Properties.Get",
+        var reply = call (NAME, "/org/orbylis/gala/BrightnessManager", "org.freedesktop.DBus.Properties.Get",
             new Variant ("(ss)", NAME, "DimmingEnabled"), out error_message);
         assert_null (error_message);
         assert_false (reply.get_child_value (0).get_variant ().get_boolean ());
 
-        call (NAME, "/com/oculusdesktop/gala/BrightnessManager", "org.freedesktop.DBus.Properties.Set",
+        call (NAME, "/org/orbylis/gala/BrightnessManager", "org.freedesktop.DBus.Properties.Set",
             new Variant ("(ssv)", NAME, "DimmingEnabled", new Variant.boolean (true)), out error_message);
         assert_null (error_message);
-        reply = call (NAME, "/com/oculusdesktop/gala/BrightnessManager", "org.freedesktop.DBus.Properties.Get",
+        reply = call (NAME, "/org/orbylis/gala/BrightnessManager", "org.freedesktop.DBus.Properties.Get",
             new Variant ("(ss)", NAME, "DimmingEnabled"), out error_message);
         assert_true (reply.get_child_value (0).get_variant ().get_boolean ());
     }

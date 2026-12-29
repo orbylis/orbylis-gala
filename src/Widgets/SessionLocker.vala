@@ -100,7 +100,7 @@ public class Gala.SessionLocker : Clutter.Actor {
 
         // Vanilla GNOME doesn't have a key that separately enables/disables locking on
         // suspend, so we have a key in our own namespace for this
-        gala_settings = new GLib.Settings ("io.elementary.desktop.screensaver");
+        gala_settings = new GLib.Settings ("org.orbylis.desktop.screensaver");
         lockdown_settings = new GLib.Settings ("org.gnome.desktop.lockdown");
 
         visible = false;

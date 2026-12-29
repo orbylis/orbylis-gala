@@ -63,7 +63,7 @@ public class Gala.BackgroundBlurEffect : Clutter.Effect {
             actor.notify["height"].connect (update_actor_size);
             construct_pipelines ();
             update_actor_size ();
-            // Oculus: square under Tokyo, and following a change of theme
+            // Orbylis: square under Tokyo, and following a change of theme
             Drawing.StyleManager.get_instance ().theme_changed.connect (update_clip_radius);
         } else {
             background_pipeline = null;

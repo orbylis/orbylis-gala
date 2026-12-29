@@ -88,7 +88,7 @@ public class Gala.ShellClientsManager : Object, GestureTarget {
 
         string? path = null;
         foreach (unowned var dir in config_dirs) {
-            var file_path = Path.build_filename (dir, "io.elementary.desktop.wm.shell");
+            var file_path = Path.build_filename (dir, "org.orbylis.desktop.wm.shell");
             if (FileUtils.test (file_path, EXISTS)) {
                 path = file_path;
                 break;
@@ -426,7 +426,7 @@ public class Gala.ShellClientsManager : Object, GestureTarget {
             return;
         }
 
-        lock_client = new ManagedClient (wm.get_display (), { "com.oculusdesktop.greeter", "--lock" }, false);
+        lock_client = new ManagedClient (wm.get_display (), { "org.orbylis.greeter", "--lock" }, false);
     }
 
     public void stop_lock_client () {

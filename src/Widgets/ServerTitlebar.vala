@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Oculus Desktop: titlebar drawn by the compositor for server-side decorated windows.
+ * Orbylis Desktop: titlebar drawn by the compositor for server-side decorated windows.
  * Downstream only; see ServerDecorations.vala for why and the removal condition.
  *
  * Colours, radii and shadows follow the elementary GTK stylesheet (headerbar, windowcontrols, window.csd) under

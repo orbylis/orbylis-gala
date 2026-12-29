@@ -1,9 +1,9 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Oculus Desktop: what the server-side titlebar looks like under each theme. Downstream only.
+ * Orbylis Desktop: what the server-side titlebar looks like under each theme. Downstream only.
  *
- * The values are those of oculus-stylesheet's header bar, window controls and window.csd, so that a decorated window
+ * The values are those of orbylis-stylesheet's header bar, window controls and window.csd, so that a decorated window
  * sits next to a native one. Sizes are logical pixels.
  */
 

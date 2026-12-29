@@ -5,7 +5,7 @@
  * Authored by: Leonhard Kargl <leo.kargl@proton.me>
  */
 
-[DBus (name = "com.oculusdesktop.gala.BrightnessManager")]
+[DBus (name = "org.orbylis.gala.BrightnessManager")]
 public class Gala.BrightnessManager : Object {
     /**
      * The monitors changed, you should treat everything as invalid

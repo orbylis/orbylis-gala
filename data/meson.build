@@ -5,7 +5,7 @@ install_data(
 )
 
 install_data(
-    'io.elementary.desktop.wm.shell',
+    'org.orbylis.desktop.wm.shell',
     install_dir: get_option('sysconfdir') / 'xdg',
 )
 
@@ -57,7 +57,7 @@ if get_option('systemd')
 
     configure_file(
         input: 'gala.service.in',
-        output: 'com.oculusdesktop.gala.service',
+        output: 'org.orbylis.gala.service',
         install: true,
         install_dir: systemd_userunitdir,
         configuration: unit_conf
@@ -67,5 +67,5 @@ endif
 # Globals that sandboxed apps are granted without asking (see the security context patch of mutter)
 install_data(
     'wayland-grants/com.discordapp.Discord.desktop',
-    install_dir: join_paths(data_dir, 'oculus-desktop', 'wayland-grants')
+    install_dir: join_paths(data_dir, 'orbylis-desktop', 'wayland-grants')
 )

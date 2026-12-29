@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 /** The kind of session is read once per process, so each kind is checked in a process of its own. */

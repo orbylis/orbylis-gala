@@ -1,10 +1,10 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
-/* Oculus Desktop: records that an app was opened, when its first window appears, in the account's activity log
- * (oculus-activity). The Applications menu ranks by it and System Settings shows it. Done here so that every app
+/* Orbylis Desktop: records that an app was opened, when its first window appears, in the account's activity log
+ * (orbylis-activity). The Applications menu ranks by it and System Settings shows it. Done here so that every app
  * counts however it was started, and none needs to report itself. Without the service nothing happens. */
 public class Gala.ActivityReporter : Object {
     public WindowTracker window_tracker { get; construct; }
@@ -76,7 +76,7 @@ public class Gala.ActivityReporter : Object {
         values.insert_value ("app", new Variant.string (id));
 
         bus.call.begin (
-            "com.oculusdesktop.Activity1", "/com/oculusdesktop/Activity1", "com.oculusdesktop.Activity1", "Record",
+            "org.orbylis.Activity1", "/org/orbylis/Activity1", "org.orbylis.Activity1", "Record",
             new Variant.tuple ({ values.end () }), null, NONE, -1, null,
             (obj, res) => {
                 try {

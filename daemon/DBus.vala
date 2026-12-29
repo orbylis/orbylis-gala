@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-[DBus (name = "com.oculusdesktop.gala.daemon")]
+[DBus (name = "org.orbylis.gala.daemon")]
 public class Gala.Daemon.DBus : GLib.Object {
     private const string BG_MENU_ACTION_GROUP_PREFIX = "background-menu";
     private const string BG_MENU_ACTION_PREFIX = BG_MENU_ACTION_GROUP_PREFIX + ".";
@@ -64,8 +64,8 @@ public class Gala.Daemon.DBus : GLib.Object {
             return;
         }
 
-        var menu_model = DBusMenuModel.get (connection, "com.oculusdesktop.gala.WindowMenu", "/com/oculusdesktop/gala/WindowMenu");
-        var action_group = DBusActionGroup.get (connection, "com.oculusdesktop.gala.WindowMenu", "/com/oculusdesktop/gala/WindowMenu");
+        var menu_model = DBusMenuModel.get (connection, "org.orbylis.gala.WindowMenu", "/org/orbylis/gala/WindowMenu");
+        var action_group = DBusActionGroup.get (connection, "org.orbylis.gala.WindowMenu", "/org/orbylis/gala/WindowMenu");
 
         window_menu = new Gtk.PopoverMenu.from_model (menu_model) {
             halign = START,

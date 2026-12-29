@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop: libmutter API added by our downstream patch (packages/specs/mutter).
+ * Orbylis Desktop: libmutter API added by our downstream patch (packages/specs/mutter).
  * Declared here so gala also compiles against an unpatched mutter-devel; it only runs on the patched libmutter.
  */
 #pragma once
@@ -32,7 +32,7 @@ void meta_window_resolve_layer_shell_approval (MetaWindow *window,
 
 /* Takes a plain GObject so the Vala side does not need the Meta.WaylandSurface type */
 static inline MetaWindow *
-oculus_wayland_surface_get_window (GObject *surface)
+orbylis_wayland_surface_get_window (GObject *surface)
 {
   return meta_wayland_surface_get_window (META_WAYLAND_SURFACE (surface));
 }

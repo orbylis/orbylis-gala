@@ -1,14 +1,14 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Oculus Desktop: oculus-desktop-shell-v1, the shell behavior that wlr-layer-shell does not cover. Downstream only.
+ * Orbylis Desktop: orbylis-desktop-shell-v1, the shell behavior that wlr-layer-shell does not cover. Downstream only.
  */
 
 namespace Gala {
-    private static Oculus.DesktopShell.ShellInterface desktop_shell_interface;
-    private static Oculus.DesktopShell.SurfaceExtrasInterface surface_extras_interface;
+    private static Orbylis.DesktopShell.ShellInterface desktop_shell_interface;
+    private static Orbylis.DesktopShell.SurfaceExtrasInterface surface_extras_interface;
     private static Wl.Global desktop_shell_global;
-    private static Oculus.DesktopShell.PanelAttachInterface panel_attach_interface;
+    private static Orbylis.DesktopShell.PanelAttachInterface panel_attach_interface;
     private static Wl.Global panel_attach_global;
 
     public void init_desktop_shell (Meta.Context context) {
@@ -34,8 +34,8 @@ namespace Gala {
             surface_extras_remove_blur,
         };
 
-        desktop_shell_global = Wl.Global.create (wl_disp, ref Oculus.DesktopShell.ShellInterface.iface, 2, (client, version, id) => {
-            unowned var resource = client.create_resource (ref Oculus.DesktopShell.ShellInterface.iface, (int) version, id);
+        desktop_shell_global = Wl.Global.create (wl_disp, ref Orbylis.DesktopShell.ShellInterface.iface, 2, (client, version, id) => {
+            unowned var resource = client.create_resource (ref Orbylis.DesktopShell.ShellInterface.iface, (int) version, id);
             resource.set_implementation (&desktop_shell_interface, null, (res) => {});
         });
 
@@ -48,8 +48,8 @@ namespace Gala {
             panel_attach_attach,
         };
 
-        panel_attach_global = Wl.Global.create (wl_disp, ref Oculus.DesktopShell.PanelAttachInterface.iface, 1, (client, version, id) => {
-            unowned var resource = client.create_resource (ref Oculus.DesktopShell.PanelAttachInterface.iface, (int) version, id);
+        panel_attach_global = Wl.Global.create (wl_disp, ref Orbylis.DesktopShell.PanelAttachInterface.iface, 1, (client, version, id) => {
+            unowned var resource = client.create_resource (ref Orbylis.DesktopShell.PanelAttachInterface.iface, (int) version, id);
             resource.set_implementation (&panel_attach_interface, null, (res) => {});
         });
     }
@@ -73,7 +73,7 @@ namespace Gala {
     private static void desktop_shell_removed_request (Wl.Client client, Wl.Resource resource) {
         resource.post_error (
             Wl.DisplayError.INVALID_METHOD,
-            "oculus_desktop_shell_v1: make_desktop was removed, use wlr-layer-shell and oculus_surface_extras_v1.make_desktop"
+            "orbylis_desktop_shell_v1: make_desktop was removed, use wlr-layer-shell and orbylis_surface_extras_v1.make_desktop"
         );
     }
 
@@ -81,7 +81,7 @@ namespace Gala {
         ShellClientsManager.get_instance ().launcher_key_shows_desktop = enabled == 1;
     }
 
-    /** Holds the surface of an oculus_surface_extras_v1 object, which the client may outlive. */
+    /** Holds the surface of an orbylis_surface_extras_v1 object, which the client may outlive. */
     private class SurfaceExtras : GLib.Object {
         private GLib.WeakRef wayland_surface;
 
@@ -109,7 +109,7 @@ namespace Gala {
         unowned GLib.Object? wayland_surface = surface_resource.get_user_data<GLib.Object> ();
 
         var extras = new SurfaceExtras (wayland_surface);
-        unowned var extras_resource = client.create_resource (ref Oculus.DesktopShell.SurfaceExtrasInterface.iface, resource.get_version (), id);
+        unowned var extras_resource = client.create_resource (ref Orbylis.DesktopShell.SurfaceExtrasInterface.iface, resource.get_version (), id);
         extras_resource.set_implementation (&surface_extras_interface, extras.ref (), surface_extras_destroyed);
     }
 

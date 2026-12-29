@@ -1,14 +1,14 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 /**
- * Oculus Desktop: tells the panel when something is controlling or recording the screen, and
+ * Orbylis Desktop: tells the panel when something is controlling or recording the screen, and
  * stops it on request. Covers every Mutter remote desktop and screen cast session, including
  * programs that call Mutter directly. Downstream only; remove if upstream Gala gains an indicator.
  */
-[DBus (name="com.oculusdesktop.gala.RemoteAccess")]
+[DBus (name="org.orbylis.gala.RemoteAccess")]
 public class Gala.RemoteAccessManager : Object {
     public signal void active_changed (bool active);
 
@@ -96,10 +96,10 @@ public class Gala.RemoteAccessManager : Object {
 
     /**
      * PolicyKit prompts accept a PIN, but never while someone is typing from a remote desktop client. The PAM module
-     * (pam_oculus_pin.so local-only), which runs as root and cannot ask this session, looks for this file.
+     * (pam_orbylis_pin.so local-only), which runs as root and cannot ask this session, looks for this file.
      */
     private static void set_remote_client_marker (bool present) {
-        var path = Path.build_filename (Environment.get_user_runtime_dir (), "oculus-remote-client");
+        var path = Path.build_filename (Environment.get_user_runtime_dir (), "orbylis-remote-client");
         try {
             if (present) {
                 FileUtils.set_contents (path, "");

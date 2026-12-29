@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Oculus Desktop: lines drawn around windows by the compositor. Downstream only.
+ * Orbylis Desktop: lines drawn around windows by the compositor. Downstream only.
  */
 
 /**

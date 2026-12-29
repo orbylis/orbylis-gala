@@ -51,7 +51,7 @@ public class Gala.MultitaskingView : Root, RootTarget {
     }
 
     construct {
-        gala_behavior_settings = new GLib.Settings ("io.elementary.desktop.wm.behavior");
+        gala_behavior_settings = new GLib.Settings ("org.orbylis.desktop.wm.behavior");
         style_manager = Drawing.StyleManager.get_instance ();
 
         visible = false;

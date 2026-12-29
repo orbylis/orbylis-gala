@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop: server bindings for ext-idle-notify-v1.
+ * Orbylis Desktop: server bindings for ext-idle-notify-v1.
  */
 
 namespace Ext.IdleNotify {

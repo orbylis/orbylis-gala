@@ -30,7 +30,7 @@ public class Gala.FilterManager : Object {
     }
 
     static construct {
-        settings = new GLib.Settings ("io.elementary.desktop.wm.accessibility");
+        settings = new GLib.Settings ("org.orbylis.desktop.wm.accessibility");
     }
 
     construct {

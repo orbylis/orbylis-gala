@@ -14,7 +14,7 @@ public class Gala.Text : Clutter.Actor {
     public Pango.Alignment line_alignment { get { return text_actor.line_alignment; } set { text_actor.line_alignment = value; }}
     public string text { get { return text_actor.text; } set { text_actor.text = value; } }
 
-    /** Oculus: bold weight, for titlebars. */
+    /** Orbylis: bold weight, for titlebars. */
     public bool bold {
         set {
             var attributes = new Pango.AttrList ();
@@ -26,7 +26,7 @@ public class Gala.Text : Clutter.Actor {
         }
     }
 
-    /** Oculus: the size of the system font as it is set, not Gala's larger one. For titlebars. */
+    /** Orbylis: the size of the system font as it is set, not Gala's larger one. For titlebars. */
     private bool _system_size = false;
     public bool system_size {
         get {

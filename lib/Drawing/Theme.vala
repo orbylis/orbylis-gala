@@ -1,12 +1,12 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Oculus Desktop: the desktop theme (ADR 0051) and the colours Gala takes from it. Downstream only.
- * The values are the ones of oculus-stylesheet, so that what Gala draws sits next to what GTK draws.
+ * Orbylis Desktop: the desktop theme (ADR 0051) and the colours Gala takes from it. Downstream only.
+ * The values are the ones of orbylis-stylesheet, so that what Gala draws sits next to what GTK draws.
  */
 
 namespace Gala.Drawing {
-    /** The `theme` setting of io.elementary.settings-daemon.interface. */
+    /** The `theme` setting of org.orbylis.settings-daemon.interface. */
     public enum Theme {
         WATSON,
         STAINED_GLASS,

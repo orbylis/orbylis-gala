@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 /** Work the shell must not keep doing, and things it must let go of. */
@@ -17,7 +17,7 @@ public class Gala.ShellEfficiencyTest : ShellTestCase {
 
     public override void set_up () {
         base.set_up ();
-        wait_for_name ("com.oculusdesktop.gala");
+        wait_for_name ("org.orbylis.gala");
     }
 
     private unowned MultitaskingView view { get { return (MultitaskingView) find_actor (typeof (MultitaskingView)); } }
@@ -56,7 +56,7 @@ public class Gala.ShellEfficiencyTest : ShellTestCase {
         var clone = clone_of (window);
 
         // Open and close the view, so that the thumbnail has a slot
-        var bindings = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+        var bindings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
         bindings.set_strv ("toggle-multitasking-view", { "<Super>s" });
         sleep (100);
         press ({ Clutter.Key.Super_L, Clutter.Key.s });

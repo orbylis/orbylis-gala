@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 /** org.gnome.Shell.Screenshot, as the portal and the Screenshot app use it, and the screenshot keys. */
@@ -25,7 +25,7 @@ public class Gala.ShellScreenshotTest : ShellTestCase {
 
     private void be_the_screenshot_app () {
         try {
-            own_name (Bus.get_sync (BusType.SESSION), "com.oculusdesktop.screenshot");
+            own_name (Bus.get_sync (BusType.SESSION), "org.orbylis.screenshot");
         } catch (Error e) {
             assert_no_error (e);
         }
@@ -220,7 +220,7 @@ public class Gala.ShellScreenshotTest : ShellTestCase {
     }
 
     private void test_keys () {
-        var bindings = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+        var bindings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
         bindings.set_strv ("screenshot", { "<Super>F1" });
         bindings.set_strv ("window-screenshot", { "<Super>F2" });
         bindings.set_strv ("area-screenshot", { "<Super>F3" });
@@ -228,7 +228,7 @@ public class Gala.ShellScreenshotTest : ShellTestCase {
         bindings.set_strv ("interactive-screenshot", { "<Super>F5" });
         bindings.set_strv ("window-screenshot-clip", { "<Super>F6" });
         bindings.set_strv ("area-screenshot-clip", { "<Super>F7" });
-        new GLib.Settings ("io.elementary.desktop.wm.behavior").set_string ("interactive-screenshot-action", "dbus-send shoot");
+        new GLib.Settings ("org.orbylis.desktop.wm.behavior").set_string ("interactive-screenshot-action", "dbus-send shoot");
         shown_window ();
 
         var sent = notifications.sent;

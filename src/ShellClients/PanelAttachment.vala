@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Oculus Desktop: a layer surface of another client that belongs to the top panel.
+ * Orbylis Desktop: a layer surface of another client that belongs to the top panel.
  */
 
 /**

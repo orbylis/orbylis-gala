@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  *
  * ext-idle-notify-v1: tells a client when the user has been idle for a time it chose, and when they are back.
  * Mutter keeps the idle time of the seat, so this only passes its watches on. Idle inhibitors
@@ -10,7 +10,7 @@
 
 namespace Gala {
     // mutter's idle monitor header needs the macros of meta/window.h, which the compat header brings in first
-    [CCode (cname = "meta_window_get_layer_shell_info", cheader_filename = "oculus-mutter-compat.h")]
+    [CCode (cname = "meta_window_get_layer_shell_info", cheader_filename = "orbylis-mutter-compat.h")]
     private extern bool idle_notify_header_order (
         Meta.Window window, out uint layer, out uint anchor, out int exclusive_zone,
         out uint exclusive_edge, out uint keyboard_interactivity

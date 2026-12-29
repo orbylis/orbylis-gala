@@ -25,7 +25,7 @@ lib_test_sources += [
 ]
 
 lib_test_executable = executable(
-    'com.oculusdesktop.gala.lib-tests',
+    'org.orbylis.gala.lib-tests',
     common_test_sources,
     lib_test_sources,
     gala_lib_sources,

@@ -15,7 +15,7 @@ public class Gala.NotificationsClient : Object {
     }
 
     construct {
-        client = new ManagedClient (display, { "com.oculusdesktop.notifications" });
+        client = new ManagedClient (display, { "org.orbylis.notifications" });
 
         client.window_created.connect ((window) => {
             window.set_data (NOTIFICATION_DATA_KEY, true);

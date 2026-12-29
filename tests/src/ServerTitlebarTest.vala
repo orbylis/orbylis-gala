@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 /** The titlebar the compositor draws, attached to a real window and used with a virtual pointer. */
@@ -11,7 +11,7 @@ public class Gala.ServerTitlebarTest : WindowTestCase {
     private Clutter.VirtualInputDevice? mouse = null;
 
     construct {
-        theme = new Settings ("io.elementary.settings-daemon.interface");
+        theme = new Settings ("org.orbylis.settings-daemon.interface");
         a11y = new Settings ("org.gnome.desktop.a11y.interface");
         wm_preferences = new Settings ("org.gnome.desktop.wm.preferences");
         add_test ("follows the theme and the window", test_themes);

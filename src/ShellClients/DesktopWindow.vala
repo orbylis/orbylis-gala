@@ -1,9 +1,9 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
-/** A layer surface covering the desktop of one monitor. See oculus-desktop-shell-v1. */
+/** A layer surface covering the desktop of one monitor. See orbylis-desktop-shell-v1. */
 public class Gala.DesktopWindow : PositionedWindow {
     /** The output the client chose. */
     public int monitor_index { get { return Utils.get_window_monitor (window); } }

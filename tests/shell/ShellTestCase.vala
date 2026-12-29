@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 /** The real window manager, remembered so that tests can drive it. */
@@ -227,14 +227,14 @@ public abstract class Gala.ShellTestCase : WindowTestCase {
             "[Default Applications]\ninode/directory=test-files.desktop\nimage/png=test-photos.desktop\n");
 
         // No panels or dock are started
-        write_file (Path.build_filename (root, "config", "io.elementary.desktop.wm.shell"), "");
+        write_file (Path.build_filename (root, "config", "org.orbylis.desktop.wm.shell"), "");
 
         foreach (unowned var program in new string[] {
-            "gala-daemon", "com.oculusdesktop.notifications", "com.oculusdesktop.greeter", "dbus-send", "com.oculusdesktop.wingpanel"
+            "gala-daemon", "org.orbylis.notifications", "org.orbylis.greeter", "dbus-send", "org.orbylis.panel"
         }) {
             // The daemon and the greeter stay up, or they would be started again every second
-            var stays = program == "gala-daemon" || program == "com.oculusdesktop.greeter"
-                || program == "com.oculusdesktop.notifications";
+            var stays = program == "gala-daemon" || program == "org.orbylis.greeter"
+                || program == "org.orbylis.notifications";
             // Gone as soon as the test process is
             fake_program (program, stays ? "exec tail --pid=$PPID -f /dev/null > /dev/null 2>&1" : "");
         }

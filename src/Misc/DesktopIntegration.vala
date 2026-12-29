@@ -5,14 +5,14 @@
  */
 
 namespace Gala {
-    [CCode (cname = "meta_window_get_toplevel_icon_name", cheader_filename = "oculus-toplevel-icon-compat.h")]
+    [CCode (cname = "meta_window_get_toplevel_icon_name", cheader_filename = "orbylis-toplevel-icon-compat.h")]
     private extern unowned string? get_window_toplevel_icon_name (Meta.Window window);
 
-    [CCode (cname = "meta_window_get_toplevel_icon_png", cheader_filename = "oculus-toplevel-icon-compat.h")]
+    [CCode (cname = "meta_window_get_toplevel_icon_png", cheader_filename = "orbylis-toplevel-icon-compat.h")]
     private extern unowned Bytes? get_window_toplevel_icon_png (Meta.Window window);
 }
 
-[DBus (name = "com.oculusdesktop.gala.DesktopIntegration")]
+[DBus (name = "org.orbylis.gala.DesktopIntegration")]
 public class Gala.DesktopIntegration : GLib.Object {
     public struct RunningApplication {
         string app_id;
@@ -217,7 +217,7 @@ public class Gala.DesktopIntegration : GLib.Object {
         var owner = "";
         try {
             var reply = yield bus.call ("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
-                                        "GetNameOwner", new Variant ("(s)", "com.oculusdesktop.PanelPlugins"),
+                                        "GetNameOwner", new Variant ("(s)", "org.orbylis.PanelPlugins"),
                                         new VariantType ("(s)"), NONE, -1);
             owner = reply.get_child_value (0).get_string ();
         } catch (Error e) {

@@ -5,7 +5,7 @@
  *                         2012-2014 Jacob Parker
  */
 
-[DBus (name = "com.oculusdesktop.gala")]
+[DBus (name = "org.orbylis.gala")]
 public class Gala.DBus {
     private static DBus? instance;
     private static WindowManagerGala wm;
@@ -20,10 +20,10 @@ public class Gala.DBus {
         var remote_access_manager = new RemoteAccessManager (wm);
 
         Bus.own_name (
-            SESSION, "com.oculusdesktop.gala.WindowDragProvider", NONE, null,
+            SESSION, "org.orbylis.gala.WindowDragProvider", NONE, null,
             (connection, name) => {
                 try {
-                    connection.register_object ("/com/oculusdesktop/gala/WindowDragProvider", WindowDragProvider.get_instance ());
+                    connection.register_object ("/org/orbylis/gala/WindowDragProvider", WindowDragProvider.get_instance ());
                 } catch (Error e) {
                     warning (e.message);
                 }
@@ -34,10 +34,10 @@ public class Gala.DBus {
         var brightness_manager = new BrightnessManager (wm.get_display ());
 
         Bus.own_name (
-            SESSION, "com.oculusdesktop.gala.BrightnessManager", NONE, null,
+            SESSION, "org.orbylis.gala.BrightnessManager", NONE, null,
             (connection, name) => {
                 try {
-                    connection.register_object ("/com/oculusdesktop/gala/BrightnessManager", brightness_manager);
+                    connection.register_object ("/org/orbylis/gala/BrightnessManager", brightness_manager);
                 } catch (Error e) {
                     warning (e.message);
                 }
@@ -58,15 +58,15 @@ public class Gala.DBus {
         );
 
         Bus.own_name (
-            SESSION, "com.oculusdesktop.gala", NONE, null,
+            SESSION, "org.orbylis.gala", NONE, null,
             (connection, name) => {
                 if (instance == null) {
                     instance = new DBus ();
                 }
 
                 try {
-                    connection.register_object ("/com/oculusdesktop/gala", instance);
-                    connection.register_object ("/com/oculusdesktop/gala/RemoteAccess", remote_access_manager);
+                    connection.register_object ("/org/orbylis/gala", instance);
+                    connection.register_object ("/org/orbylis/gala/RemoteAccess", remote_access_manager);
                 } catch (Error e) {
                     warning (e.message);
                 }
@@ -75,10 +75,10 @@ public class Gala.DBus {
         );
 
         Bus.own_name (
-            SESSION, "com.oculusdesktop.gala.DesktopIntegration", NONE, null,
+            SESSION, "org.orbylis.gala.DesktopIntegration", NONE, null,
             (connection, name) => {
                 try {
-                    connection.register_object ("/com/oculusdesktop/gala/DesktopIntegration", new DesktopIntegration (wm, window_overview));
+                    connection.register_object ("/org/orbylis/gala/DesktopIntegration", new DesktopIntegration (wm, window_overview));
                 } catch (Error e) {
                     warning (e.message);
                 }

@@ -41,7 +41,7 @@ public class Gala.BlurManager : Object {
     }
 
     construct {
-        // Oculus: no background blur while Game Mode is active (restored afterwards)
+        // Orbylis: no background blur while Game Mode is active (restored afterwards)
         GameMode.get_default ().notify["active"].connect (sync_game_mode);
         update_native_blur ();
     }

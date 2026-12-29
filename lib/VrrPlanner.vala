@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream (oculus/gaming): not for elementary upstream.
+ * Orbylis Desktop downstream (orbylis/gaming): not for elementary upstream.
  * Removal condition: elementary adds a variable refresh rate policy to Gala.
  */
 

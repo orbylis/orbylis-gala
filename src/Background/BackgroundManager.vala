@@ -30,7 +30,7 @@ public class Gala.BackgroundManager : Meta.BackgroundGroup, Gala.BackgroundManag
 
     construct {
         background_source = BackgroundCache.get_default ().get_background_source (display);
-        // Oculus: the screen's corners are square under Tokyo
+        // Orbylis: the screen's corners are square under Tokyo
         Drawing.StyleManager.get_instance ().theme_changed.connect (update_corner_radius);
         update_background_actor (false);
 

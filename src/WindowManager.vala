@@ -30,8 +30,8 @@ namespace Gala {
             }
         }
 
-        private const string OPEN_MULTITASKING_VIEW = "dbus-send --session --dest=com.oculusdesktop.gala --print-reply /com/oculusdesktop/gala com.oculusdesktop.gala.PerformAction int32:1";
-        private const string OPEN_APPLICATIONS_MENU = "com.oculusdesktop.wingpanel --toggle-indicator=app-launcher";
+        private const string OPEN_MULTITASKING_VIEW = "dbus-send --session --dest=org.orbylis.gala --print-reply /org/orbylis/gala org.orbylis.gala.PerformAction int32:1";
+        private const string OPEN_APPLICATIONS_MENU = "org.orbylis.panel --toggle-indicator=app-launcher";
 
         /**
          * {@inheritDoc}
@@ -78,7 +78,7 @@ namespace Gala {
         private FilterManager filter_manager;
 
         private NotificationsManager notifications_manager;
-        private VrrManager vrr_manager; // Oculus: variable refresh rate policy
+        private VrrManager vrr_manager; // Orbylis: variable refresh rate policy
 
         private ScreenshotManager screenshot_manager;
 
@@ -116,7 +116,7 @@ namespace Gala {
         private Gee.Map<Meta.Window, WindowGroup> overridden_window_group = new Gee.HashMap<Meta.Window, WindowGroup> ();
 
         construct {
-            behavior_settings = new GLib.Settings ("io.elementary.desktop.wm.behavior");
+            behavior_settings = new GLib.Settings ("org.orbylis.desktop.wm.behavior");
 
             //Make it start watching the settings daemon bus
             Drawing.StyleManager.get_instance ();
@@ -244,7 +244,7 @@ namespace Gala {
             });
 
             /*keybindings*/
-            var keybinding_settings = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+            var keybinding_settings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
             carry_over_workspace_end_keybindings (keybinding_settings);
 
             display.add_keybinding ("switch-to-workspace-first", keybinding_settings, IGNORE_AUTOREPEAT, handle_switch_to_workspace_end);
@@ -255,7 +255,7 @@ namespace Gala {
             display.add_keybinding ("cycle-workspaces-previous", keybinding_settings, NONE, handle_cycle_workspaces);
             display.add_keybinding ("panel-main-menu", keybinding_settings, IGNORE_AUTOREPEAT, handle_applications_menu);
             display.add_keybinding ("terminal", keybinding_settings, IGNORE_AUTOREPEAT, () => launch_action (ActionKeys.TERMINAL_ACTION));
-            // Oculus Desktop: the coding agent (oculus-agent), in a terminal
+            // Orbylis Desktop: the coding agent (orbylis-agent), in a terminal
             display.add_keybinding ("ai-agent", keybinding_settings, IGNORE_AUTOREPEAT, launch_ai_agent);
 
             // NON_MASKABLE: games that grab the keyboard must not be able to swallow this one
@@ -269,10 +269,10 @@ namespace Gala {
             tiling_manager = new Tiling.TilingManager (display, Tiling.TilingSettings.from_gsettings (behavior_settings));
             var tiling_dbus = new Tiling.TilingDBus (tiling_manager);
             Bus.own_name (
-                SESSION, "com.oculusdesktop.gala.Tiling", NONE, null,
+                SESSION, "org.orbylis.gala.Tiling", NONE, null,
                 (connection, name) => {
                     try {
-                        connection.register_object ("/com/oculusdesktop/gala/Tiling", tiling_dbus);
+                        connection.register_object ("/org/orbylis/gala/Tiling", tiling_dbus);
                     } catch (Error e) {
                         warning (e.message);
                     }
@@ -412,7 +412,7 @@ namespace Gala {
         public void launch_action (string action_key) {
             try {
                 var action = behavior_settings.get_string (action_key);
-                // Oculus Desktop: with apps on the desktop, the applications menu keys show the desktop
+                // Orbylis Desktop: with apps on the desktop, the applications menu keys show the desktop
                 if (action == OPEN_APPLICATIONS_MENU && toggle_show_desktop ()) {
                     return;
                 }
@@ -434,12 +434,12 @@ namespace Gala {
         private void launch_ai_agent () {
             // AI is one per-user switch (AI Settings): with it off the shortcut does nothing, and says nothing
             var schemas = SettingsSchemaSource.get_default ();
-            if (schemas != null && schemas.lookup ("com.oculusdesktop.ai", true) != null
-                && !new GLib.Settings ("com.oculusdesktop.ai").get_boolean ("enabled")) {
+            if (schemas != null && schemas.lookup ("org.orbylis.ai", true) != null
+                && !new GLib.Settings ("org.orbylis.ai").get_boolean ("enabled")) {
                 return;
             }
 
-            var agent = new DesktopAppInfo ("com.oculusdesktop.agent.desktop");
+            var agent = new DesktopAppInfo ("org.orbylis.agent.desktop");
             if (agent == null) {
                 warning ("The coding agent launcher is not installed");
                 return;
@@ -454,7 +454,7 @@ namespace Gala {
 
         private void launch_default_terminal () throws Error {
             var terminal = Intents.get_default_for_intent ("org.freedesktop.Terminal1", null) ??
-                           new DesktopAppInfo ("com.oculusdesktop.terminal.desktop");
+                           new DesktopAppInfo ("org.orbylis.terminal.desktop");
             if (terminal == null) {
                 warning ("No terminal is installed");
                 return;
@@ -542,7 +542,7 @@ namespace Gala {
             desktop_hidden_windows.remove (window);
         }
 
-        [CCode (cname = "meta_window_minimize_forced", cheader_filename = "oculus-mutter-compat.h")]
+        [CCode (cname = "meta_window_minimize_forced", cheader_filename = "orbylis-mutter-compat.h")]
         private extern static void minimize_forced (Meta.Window window);
 
         /**

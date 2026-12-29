@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 /**
@@ -8,7 +8,7 @@
  * of the test's own.
  */
 public class Gala.ShellGreeterTest : ShellTestCase {
-    private const string NAME = "com.oculusdesktop.gala.Afterimage";
+    private const string NAME = "org.orbylis.gala.Afterimage";
 
     private static SocketService? holder = null;
     private static GenericArray<string> heard;
@@ -29,7 +29,7 @@ public class Gala.ShellGreeterTest : ShellTestCase {
         }
     }
 
-    /** What oculus-afterimage keeps of the boot splash, and the socket it listens on. */
+    /** What orbylis-afterimage keeps of the boot splash, and the socket it listens on. */
     protected override void before_compositor () {
         heard = new GenericArray<string> ();
         try {
@@ -90,7 +90,7 @@ public class Gala.ShellGreeterTest : ShellTestCase {
         wait_for (() => stage.get_n_children () == with_splash - 1);
 
         // Before the session starts, what is on screen is handed to the helper to hold
-        var reply = call (NAME, "/com/oculusdesktop/gala/Afterimage", NAME + ".Prepare");
+        var reply = call (NAME, "/org/orbylis/gala/Afterimage", NAME + ".Prepare");
         assert_true (reply.get_child_value (0).get_boolean ());
         assert_true (heard.find_with_equal_func ("hold", str_equal));
         try {

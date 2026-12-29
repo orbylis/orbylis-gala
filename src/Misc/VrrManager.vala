@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream (oculus/gaming): not for elementary upstream.
+ * Orbylis Desktop downstream (orbylis/gaming): not for elementary upstream.
  * Removal condition: elementary adds a variable refresh rate policy to Gala.
  */
 
@@ -11,7 +11,7 @@
  * Monitors without a variable mode are left alone.
  */
 namespace Gala {
-    [CCode (cname = "meta_window_get_content_type", cheader_filename = "oculus-mutter-compat.h")]
+    [CCode (cname = "meta_window_get_content_type", cheader_filename = "orbylis-mutter-compat.h")]
     private extern uint get_window_content_type (Meta.Window window);
 
     private static void on_content_type_changed (Meta.Window window, void* user_data) {
@@ -42,7 +42,7 @@ public class Gala.VrrManager : Object {
     }
 
     construct {
-        settings = new GLib.Settings ("io.elementary.desktop.wm.behavior");
+        settings = new GLib.Settings ("org.orbylis.desktop.wm.behavior");
         settings.changed["vrr-mode"].connect (queue_evaluate);
         GameMode.get_default ().notify["active"].connect (queue_evaluate);
 

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream (oculus/tiling): not for elementary upstream.
+ * Orbylis Desktop downstream (orbylis/tiling): not for elementary upstream.
  * Removal condition: elementary ships its own auto-tiling in Gala.
  */
 

@@ -20,12 +20,12 @@ foreach test : shell_tests
 endforeach
 
 shell_test_executable = executable(
-    'com.oculusdesktop.gala.shell-tests',
+    'org.orbylis.gala.shell-tests',
     common_test_sources,
     shell_test_sources,
     gala_bin_base_sources,
     config_header,
-    dependencies: [gala_dep, gala_base_dep, pantheon_desktop_shell_dep, xdg_decoration_dep, oculus_desktop_shell_dep, oculus_contrast_dep],
+    dependencies: [gala_dep, gala_base_dep, pantheon_desktop_shell_dep, xdg_decoration_dep, orbylis_desktop_shell_dep, orbylis_contrast_dep],
     include_directories: include_directories('../../src'),
     build_by_default: false,
     install: false,

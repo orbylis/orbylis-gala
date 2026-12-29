@@ -34,7 +34,7 @@ public class Gala.Plugins.PIP.Plugin : Gala.Plugin {
     public override void initialize (Gala.WindowManager wm) {
         this.wm = wm;
         var display = wm.get_display ();
-        var settings = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+        var settings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
 
         display.add_keybinding ("pip", settings, IGNORE_AUTOREPEAT, on_initiate);
     }

@@ -120,7 +120,7 @@ gala_bin = executable(
     'gala',
     gala_bin_sources,
     config_header,
-    dependencies: [gala_dep, gala_base_dep, pantheon_desktop_shell_dep, xdg_decoration_dep, oculus_desktop_shell_dep, oculus_contrast_dep],
+    dependencies: [gala_dep, gala_base_dep, pantheon_desktop_shell_dep, xdg_decoration_dep, orbylis_desktop_shell_dep, orbylis_contrast_dep],
     include_directories: include_directories('.'),
     install_rpath: mutter_typelib_dir,
     install: true,

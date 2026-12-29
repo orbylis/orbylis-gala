@@ -141,7 +141,7 @@ namespace Gala {
          * launchers, plus the Steam game launchers the settings daemon writes, which aren't named after Steam.
          */
         public static bool id_belongs_to_sandbox (string desktop_id, string sandbox_id) {
-            if (sandbox_id == "com.valvesoftware.Steam" && desktop_id.has_prefix ("com.oculusdesktop.steamgame.")) {
+            if (sandbox_id == "com.valvesoftware.Steam" && desktop_id.has_prefix ("org.orbylis.steamgame.")) {
                 return true;
             }
 
@@ -367,7 +367,7 @@ namespace Gala {
         }
 
         public static bool should_reduce_motion () {
-            // Oculus: Game Mode drops animations without touching the user's setting
+            // Orbylis: Game Mode drops animations without touching the user's setting
             return GameMode.get_default ().active || Drawing.StyleManager.get_instance ().reduced_motion == REDUCE;
         }
     }

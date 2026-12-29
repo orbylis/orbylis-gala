@@ -5,7 +5,7 @@
  * Authored by: Leonhard Kargl <leo.kargl@proton.me>
  */
 
-[DBus (name = "io.elementary.OSK")]
+[DBus (name = "org.orbylis.OSK")]
 public interface Gala.OSKProxy : Object {
     public signal void hide_requested ();
     public signal void keyval_pressed (uint keyval);

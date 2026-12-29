@@ -1,12 +1,12 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop: server bindings for oculus-desktop-shell-v1. Downstream only.
+ * Orbylis Desktop: server bindings for orbylis-desktop-shell-v1. Downstream only.
  */
 
-namespace Oculus.DesktopShell {
-    [CCode (cheader_filename = "oculus-desktop-shell-v1-server-protocol.h", cname = "struct oculus_desktop_shell_v1_interface")]
+namespace Orbylis.DesktopShell {
+    [CCode (cheader_filename = "orbylis-desktop-shell-v1-server-protocol.h", cname = "struct orbylis_desktop_shell_v1_interface")]
     public struct ShellInterface {
-        [CCode (cheader_filename = "oculus-desktop-shell-v1-server-protocol.h", cname = "oculus_desktop_shell_v1_interface")]
+        [CCode (cheader_filename = "orbylis-desktop-shell-v1-server-protocol.h", cname = "orbylis_desktop_shell_v1_interface")]
         public static Wl.Interface iface;
         public Destroy destroy;
         public Removed removed_make_desktop;
@@ -14,9 +14,9 @@ namespace Oculus.DesktopShell {
         public GetSurfaceExtras get_surface_extras;
     }
 
-    [CCode (cheader_filename = "oculus-desktop-shell-v1-server-protocol.h", cname = "struct oculus_surface_extras_v1_interface")]
+    [CCode (cheader_filename = "orbylis-desktop-shell-v1-server-protocol.h", cname = "struct orbylis_surface_extras_v1_interface")]
     public struct SurfaceExtrasInterface {
-        [CCode (cheader_filename = "oculus-desktop-shell-v1-server-protocol.h", cname = "oculus_surface_extras_v1_interface")]
+        [CCode (cheader_filename = "orbylis-desktop-shell-v1-server-protocol.h", cname = "orbylis_surface_extras_v1_interface")]
         public static Wl.Interface iface;
         public Destroy destroy;
         public SetHideMode set_hide_mode;
@@ -48,9 +48,9 @@ namespace Oculus.DesktopShell {
     [CCode (has_target = false, has_typedef = false)]
     public delegate void RemoveBlur (Wl.Client client, Wl.Resource resource);
 
-    [CCode (cheader_filename = "oculus-desktop-shell-v1-server-protocol.h", cname = "struct oculus_panel_attach_v1_interface")]
+    [CCode (cheader_filename = "orbylis-desktop-shell-v1-server-protocol.h", cname = "struct orbylis_panel_attach_v1_interface")]
     public struct PanelAttachInterface {
-        [CCode (cheader_filename = "oculus-desktop-shell-v1-server-protocol.h", cname = "oculus_panel_attach_v1_interface")]
+        [CCode (cheader_filename = "orbylis-desktop-shell-v1-server-protocol.h", cname = "orbylis_panel_attach_v1_interface")]
         public static Wl.Interface iface;
         public Destroy destroy;
         public Attach attach;

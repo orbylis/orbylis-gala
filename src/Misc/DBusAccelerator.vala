@@ -59,14 +59,14 @@ public class Gala.DBusAccelerator {
         public ActionMode flags;
         public Meta.KeyBindingFlags grab_flags;
         public uint action;
-        // Oculus Desktop: several clients (dock, GlobalShortcuts portal) may grab the same key; only the last release ungrabs it.
+        // Orbylis Desktop: several clients (dock, GlobalShortcuts portal) may grab the same key; only the last release ungrabs it.
         public uint refs = 1;
     }
 
     private const string NOTIFICATION_COMPONENT_NAME = "DBusAccelerator";
 
     public signal void accelerator_activated (uint action, GLib.HashTable<string, Variant> parameters);
-    // Oculus Desktop: key release, so the GlobalShortcuts portal can report Deactivated (push-to-talk).
+    // Orbylis Desktop: key release, so the GlobalShortcuts portal can report Deactivated (push-to-talk).
     // Downstream only. Removal condition: drop if elementary/gala emits AcceleratorDeactivated itself.
     public signal void accelerator_deactivated (uint action, GLib.HashTable<string, Variant> parameters);
 

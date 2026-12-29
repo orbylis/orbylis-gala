@@ -22,13 +22,13 @@ public class Gala.Drawing.StyleManager : Object {
         public abstract async string find_user_by_name (string name) throws IOError, DBusError;
     }
 
-    [DBus (name="io.elementary.pantheon.AccountsService")]
+    [DBus (name="org.orbylis.pantheon.AccountsService")]
     private interface PantheonAccountsService : DBusProxy {
         public abstract int prefers_color_scheme { get; set; }
         public abstract int prefers_accent_color { get; set; }
     }
 
-    [DBus (name="io.elementary.SettingsDaemon.AccountsService")]
+    [DBus (name="org.orbylis.SettingsDaemon.AccountsService")]
     private interface SettingsDaemonAccountsService : DBusProxy {
         public abstract int accent_color { get; set; }
     }
@@ -54,7 +54,7 @@ public class Gala.Drawing.StyleManager : Object {
     public Cogl.Color theme_accent_color { get; private set; default = { 0, 0, 0, ACCENT_COLOR_ALPHA }; }
     public ReducedMotion reduced_motion { get; private set; default = NO_PREFERENCE; }
 
-    /* Oculus: the desktop theme, and what it needs to be drawn */
+    /* Orbylis: the desktop theme, and what it needs to be drawn */
     public Theme theme { get; private set; default = WATSON; }
     /** The accent as the GTK theme that the settings daemon set names it */
     public string accent_name { get; private set; default = Accent.DEFAULT; }
@@ -96,7 +96,7 @@ public class Gala.Drawing.StyleManager : Object {
     }
 
     private void watch_theme () {
-        theme_settings = settings_with ("io.elementary.settings-daemon.interface", "theme");
+        theme_settings = settings_with ("org.orbylis.settings-daemon.interface", "theme");
         interface_settings = settings_with ("org.gnome.desktop.interface", "gtk-theme");
         a11y_settings = settings_with ("org.gnome.desktop.a11y.interface", "high-contrast");
 

@@ -11,10 +11,10 @@
  * sure the icon is updated if it becomes available at a later point.
  */
 namespace Gala {
-    [CCode (cname = "meta_window_get_toplevel_icon_name", cheader_filename = "oculus-toplevel-icon-compat.h")]
+    [CCode (cname = "meta_window_get_toplevel_icon_name", cheader_filename = "orbylis-toplevel-icon-compat.h")]
     private extern unowned string? get_toplevel_icon_name (Meta.Window window);
 
-    [CCode (cname = "meta_window_get_toplevel_icon_png", cheader_filename = "oculus-toplevel-icon-compat.h")]
+    [CCode (cname = "meta_window_get_toplevel_icon_png", cheader_filename = "orbylis-toplevel-icon-compat.h")]
     private extern unowned Bytes? get_toplevel_icon_png (Meta.Window window);
 
     private static void on_toplevel_icon_changed (Meta.Window window, void* user_data) {

@@ -36,7 +36,7 @@ public class Gala.WindowMenuManager : Object {
     public WindowManager wm { private get; construct; }
     public DaemonManager daemon_manager { private get; construct; }
 
-    private static GLib.Settings gala_keybind_settings = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+    private static GLib.Settings gala_keybind_settings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
     private static GLib.Settings keybind_settings = new GLib.Settings ("org.gnome.desktop.wm.keybindings");
 
     private SimpleActionGroup action_group;
@@ -54,13 +54,13 @@ public class Gala.WindowMenuManager : Object {
 
         menu = new Menu ();
 
-        Bus.own_name (SESSION, "com.oculusdesktop.gala.WindowMenu", NONE, null, on_name_acquired, null);
+        Bus.own_name (SESSION, "org.orbylis.gala.WindowMenu", NONE, null, on_name_acquired, null);
     }
 
     private void on_name_acquired (DBusConnection connection, string name) {
         try {
-            connection.export_action_group ("/com/oculusdesktop/gala/WindowMenu", action_group);
-            connection.export_menu_model ("/com/oculusdesktop/gala/WindowMenu", menu);
+            connection.export_action_group ("/org/orbylis/gala/WindowMenu", action_group);
+            connection.export_menu_model ("/org/orbylis/gala/WindowMenu", menu);
         } catch (Error e) {
             warning ("Failed to export window menu model and action group: %s", e.message);
         }

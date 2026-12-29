@@ -18,7 +18,7 @@ public class Gala.RoundedCornersEffect : Clutter.ShaderEffect {
         }
     }
 
-    /** Oculus: false rounds only the bottom corners (surface under a compositor-drawn titlebar). */
+    /** Orbylis: false rounds only the bottom corners (surface under a compositor-drawn titlebar). */
     private bool _round_top = true;
     public bool round_top {
         get {
@@ -73,7 +73,7 @@ public class Gala.RoundedCornersEffect : Clutter.ShaderEffect {
 
             float center_y;
             if (p.y < center_top) {
-                // Oculus: server-side decorated windows put a titlebar above the surface, so only the bottom is rounded
+                // Orbylis: server-side decorated windows put a titlebar above the surface, so only the bottom is rounded
                 if (round_top == 0)
                     return 1.0;
                 center_y = center_top;
@@ -153,7 +153,7 @@ public class Gala.RoundedCornersEffect : Clutter.ShaderEffect {
         if (actor != null) {
             actor.notify["width"].connect (update_actor_size);
             actor.notify["height"].connect (update_actor_size);
-            // Oculus: square under Tokyo, and following a change of theme
+            // Orbylis: square under Tokyo, and following a change of theme
             Drawing.StyleManager.get_instance ().theme_changed.connect (update_clip_radius);
 
             update_clip_radius ();

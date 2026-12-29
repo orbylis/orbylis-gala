@@ -1,0 +1,29 @@
+[org.orbylis.panel]
+args=org.orbylis.panel
+wait-for-n-panels=1
+session-type=desktop
+
+[org.orbylis.dock]
+args=org.orbylis.dock
+wait-for-n-panels=1
+session-type=desktop
+
+[Greeter wingpanel]
+args=org.orbylis.panel;-g
+session-type=greeter
+
+[Greeter Session Manager]
+args=org.orbylis.greeter-session-manager
+session-type=greeter
+
+[Greeter]
+args=org.orbylis.greeter
+session-type=greeter
+
+[Greeter Settings Daemon]
+args=org.orbylis.settings-daemon
+session-type=greeter
+
+[Installer wingpanel]
+args=org.orbylis.panel;-g
+session-type=installer

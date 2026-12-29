@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 /** The multitasking view, the window switcher and the window overview, with real windows. */
@@ -17,8 +17,8 @@ public class Gala.ShellOverviewTest : ShellTestCase {
 
     public override void set_up () {
         base.set_up ();
-        wait_for_name ("com.oculusdesktop.gala");
-        var bindings = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+        wait_for_name ("org.orbylis.gala");
+        var bindings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
         bindings.set_strv ("toggle-multitasking-view", { "<Super>s" });
         bindings.set_strv ("expose-all-windows", { "<Super>e" });
         sleep (100);

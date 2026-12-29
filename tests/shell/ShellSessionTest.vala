@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 /** Stands in for gnome-session's idle detection. */
@@ -11,7 +11,7 @@ public class Gala.FakePresence : Object {
 }
 
 /** Stands in for the logout dialog of the panel. */
-[DBus (name = "com.oculusdesktop.wingpanel.session.EndSessionDialog")]
+[DBus (name = "org.orbylis.wingpanel.session.EndSessionDialog")]
 public class Gala.FakeEndSessionDialog : Object {
     public signal void confirmed_logout ();
     public signal void confirmed_reboot ();
@@ -51,7 +51,7 @@ public class Gala.ShellSessionTest : ShellTestCase {
             return;
         }
 
-        // What oculus-afterimage left behind, and the socket it listens on
+        // What orbylis-afterimage left behind, and the socket it listens on
         heard = new GenericArray<string> ();
         try {
             var picture = new Gdk.Pixbuf (Gdk.Colorspace.RGB, false, 8, 1280, 720);
@@ -88,8 +88,8 @@ public class Gala.ShellSessionTest : ShellTestCase {
                 session.register_object ("/org/gnome/SessionManager/Presence", presence);
                 own_name (session, "org.gnome.SessionManager");
                 end_session = new FakeEndSessionDialog ();
-                session.register_object ("/com/oculusdesktop/wingpanel/session/EndSessionDialog", end_session);
-                own_name (session, "com.oculusdesktop.wingpanel.session.EndSessionDialog");
+                session.register_object ("/org/orbylis/wingpanel/session/EndSessionDialog", end_session);
+                own_name (session, "org.orbylis.wingpanel.session.EndSessionDialog");
             } catch (Error e) {
                 assert_no_error (e);
             }
@@ -99,7 +99,7 @@ public class Gala.ShellSessionTest : ShellTestCase {
         allow_warning ("for gnome-session");
         base.set_up ();
         wait_for_name (SCREENSAVER);
-        wait_for_name ("com.oculusdesktop.gala");
+        wait_for_name ("org.orbylis.gala");
         sleep (300);
     }
 
@@ -125,8 +125,8 @@ public class Gala.ShellSessionTest : ShellTestCase {
         assert_false (FileUtils.test (Path.build_filename (Afterimage.directory, "frame-0x0.png"), FileTest.EXISTS));
 
         // Only the greeter hands a frame over
-        var reply = call ("com.oculusdesktop.gala.Afterimage", "/com/oculusdesktop/gala/Afterimage",
-            "com.oculusdesktop.gala.Afterimage.Prepare");
+        var reply = call ("org.orbylis.gala.Afterimage", "/org/orbylis/gala/Afterimage",
+            "org.orbylis.gala.Afterimage.Prepare");
         assert_false (reply.get_child_value (0).get_boolean ());
     }
 
@@ -149,7 +149,7 @@ public class Gala.ShellSessionTest : ShellTestCase {
         press ({ Clutter.Key.space });
         wait_for (() => locker.in_greeter);
         assert_false (locker.visible);
-        wait_for (() => "--lock" in program_log ("com.oculusdesktop.greeter"));
+        wait_for (() => "--lock" in program_log ("org.orbylis.greeter"));
 
         // logind says the password was right
         emit_system_signal (SESSION_PATH, "org.freedesktop.login1.Session", "Unlock");
@@ -217,8 +217,8 @@ public class Gala.ShellSessionTest : ShellTestCase {
     }
 
     private Variant remote (string method, Variant? parameters = null, out string? error_message = null) {
-        return call ("com.oculusdesktop.gala", "/com/oculusdesktop/gala/RemoteAccess",
-            "com.oculusdesktop.gala.RemoteAccess." + method, parameters, out error_message);
+        return call ("org.orbylis.gala", "/org/orbylis/gala/RemoteAccess",
+            "org.orbylis.gala.RemoteAccess." + method, parameters, out error_message);
     }
 
     private bool remote_flag (string method) {
@@ -226,7 +226,7 @@ public class Gala.ShellSessionTest : ShellTestCase {
     }
 
     private void test_remote_access () {
-        var marker = Path.build_filename (Environment.get_user_runtime_dir (), "oculus-remote-client");
+        var marker = Path.build_filename (Environment.get_user_runtime_dir (), "orbylis-remote-client");
         assert_false (remote_flag ("GetActive"));
         assert_false (remote_flag ("GetRemoteDesktopClient"));
         assert_false (remote_flag ("GetLocked"));
@@ -254,7 +254,7 @@ public class Gala.ShellSessionTest : ShellTestCase {
                 DBusConnectionFlags.AUTHENTICATION_CLIENT | DBusConnectionFlags.MESSAGE_BUS_CONNECTION);
             var connected = false;
             server.call.begin (
-                "com.oculusdesktop.gala", "/com/oculusdesktop/gala/RemoteAccess", "com.oculusdesktop.gala.RemoteAccess",
+                "org.orbylis.gala", "/org/orbylis/gala/RemoteAccess", "org.orbylis.gala.RemoteAccess",
                 "SetRemoteDesktopClient", new Variant ("(b)", true), null, DBusCallFlags.NONE, -1, null,
                 () => { connected = true; });
             wait_for (() => connected);

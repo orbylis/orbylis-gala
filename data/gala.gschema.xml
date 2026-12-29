@@ -20,7 +20,7 @@
     <value nick="zoom" value="2" />
   </enum>
 
-  <schema path="/io/elementary/desktop/screensaver/" id="io.elementary.desktop.screensaver">
+  <schema path="/org/orbylis/desktop/screensaver/" id="org.orbylis.desktop.screensaver">
     <key type="b" name="lock-on-suspend">
       <default>true</default>
       <summary>Automatically lock the screen when the computer suspends</summary>
@@ -28,7 +28,7 @@
     </key>
   </schema>
 
-  <schema path="/io/elementary/desktop/background/" id="io.elementary.desktop.background">
+  <schema path="/org/orbylis/desktop/background/" id="org.orbylis.desktop.background">
     <key type="b" name="dim-wallpaper-in-dark-style">
       <default>false</default>
       <summary>Dim wallpapers when dark style is active</summary>
@@ -36,7 +36,7 @@
     </key>
   </schema>
 
-  <schema path="/io/elementary/desktop/wm/behavior/" id="io.elementary.desktop.wm.behavior">
+  <schema path="/org/orbylis/desktop/wm/behavior/" id="org.orbylis.desktop.wm.behavior">
     <key type="s" name="vrr-mode">
       <choices>
         <choice value="off"/>
@@ -44,37 +44,37 @@
         <choice value="always"/>
       </choices>
       <default>"off"</default>
-      <summary>Variable refresh rate policy (Oculus Desktop)</summary>
+      <summary>Variable refresh rate policy (Orbylis Desktop)</summary>
       <description>off keeps every monitor on its fixed refresh rate. fullscreen switches a monitor to its
         variable refresh rate mode while a fullscreen window is on it or Game Mode is active. always uses the
         variable mode whenever a monitor offers one.</description>
     </key>
     <key type="s" name="dock-monitor">
       <default>""</default>
-      <summary>Display the dock appears on (Oculus Desktop)</summary>
+      <summary>Display the dock appears on (Orbylis Desktop)</summary>
       <description>The connector name of the display that shows the dock, for example eDP-1 or HDMI-A-1. Empty,
         or a display that is not connected, means the primary display.</description>
     </key>
     <key type="b" name="tiling-default">
       <default>false</default>
-      <summary>Tile windows automatically on new workspaces (Oculus Desktop)</summary>
+      <summary>Tile windows automatically on new workspaces (Orbylis Desktop)</summary>
       <description>Whether a workspace starts with auto-tiling switched on. It can be toggled per workspace with
         the tiling-toggle shortcut.</description>
     </key>
     <key type="i" name="tiling-gap">
       <range min="0" max="64"/>
       <default>4</default>
-      <summary>Space between tiled windows (Oculus Desktop)</summary>
+      <summary>Space between tiled windows (Orbylis Desktop)</summary>
       <description>The gap, in logical pixels, between tiled windows and between them and the edge of the screen.</description>
     </key>
     <key type="b" name="tiling-active-hint">
       <default>true</default>
-      <summary>Draw a frame around the focused tiled window (Oculus Desktop)</summary>
+      <summary>Draw a frame around the focused tiled window (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-float-app-ids">
       <default>[]</default>
-      <summary>Applications that are never tiled (Oculus Desktop)</summary>
+      <summary>Applications that are never tiled (Orbylis Desktop)</summary>
       <description>Application ids, sandboxed app ids and window classes of windows that stay floating when
         auto-tiling is on.</description>
     </key>
@@ -109,7 +109,7 @@
       </description>
     </key>
     <key type="s" name="panel-main-menu-action">
-      <default>'com.oculusdesktop.wingpanel --toggle-indicator=app-launcher'</default>
+      <default>'org.orbylis.panel --toggle-indicator=app-launcher'</default>
       <summary>Panel main menu action</summary>
       <description>Sets the command to run when the panel-main-menu keybinding is pressed.</description>
     </key>
@@ -124,12 +124,12 @@
       <description></description>
     </key>
     <key type="s" name="overlay-action">
-      <default>'com.oculusdesktop.wingpanel --toggle-indicator=app-launcher'</default>
+      <default>'org.orbylis.panel --toggle-indicator=app-launcher'</default>
       <summary></summary>
       <description></description>
     </key>
     <key type="s" name="interactive-screenshot-action">
-      <default>'flatpak run com.oculusdesktop.screenshot'</default>
+      <default>'flatpak run org.orbylis.screenshot'</default>
       <summary>Interactive screenshot action</summary>
       <description>Sets the command to run when the interactive-screenshot keybinding is pressed.</description>
     </key>
@@ -155,7 +155,7 @@
     </key>
   </schema>
 
-  <schema path="/io/elementary/desktop/wm/keybindings/" id="io.elementary.desktop.wm.keybindings">
+  <schema path="/org/orbylis/desktop/wm/keybindings/" id="org.orbylis.desktop.wm.keybindings">
     <key type="as" name="switch-to-workspace-first">
       <default><![CDATA[['<Super>Home']]]></default>
       <summary>Shortcut to move to first workspace</summary>
@@ -197,7 +197,7 @@
     </key>
     <key type="as" name="minimize-all">
       <default><![CDATA[['<Super>d']]]></default>
-      <summary>Hide all windows, including fullscreen games, and bring them back when pressed again (Oculus Desktop)</summary>
+      <summary>Hide all windows, including fullscreen games, and bring them back when pressed again (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="expose-all-windows">
@@ -223,7 +223,7 @@
     </key>
     <key type="as" name="ai-agent">
       <default><![CDATA[['<Super><Shift>a']]]></default>
-      <summary>Open the coding agent (Oculus Desktop)</summary>
+      <summary>Open the coding agent (Orbylis Desktop)</summary>
     </key>
     <key name="screenshot" type="as">
       <default><![CDATA[['Print']]]></default>
@@ -275,97 +275,97 @@
     </key>
     <key type="as" name="tiling-toggle">
       <default><![CDATA[['<Super>y']]]></default>
-      <summary>Toggle auto-tiling on the current workspace (Oculus Desktop)</summary>
+      <summary>Toggle auto-tiling on the current workspace (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-float">
       <default><![CDATA[['<Super>g']]]></default>
-      <summary>Float or tile the focused window (Oculus Desktop)</summary>
+      <summary>Float or tile the focused window (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-stack">
       <default><![CDATA[['<Super>k']]]></default>
-      <summary>Stack the focused window with its neighbour, or unstack it (Oculus Desktop)</summary>
+      <summary>Stack the focused window with its neighbour, or unstack it (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-stack-next">
       <default><![CDATA[['<Super>bracketright']]]></default>
-      <summary>Show the next window of the stack (Oculus Desktop)</summary>
+      <summary>Show the next window of the stack (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-stack-previous">
       <default><![CDATA[['<Super>bracketleft']]]></default>
-      <summary>Show the previous window of the stack (Oculus Desktop)</summary>
+      <summary>Show the previous window of the stack (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-focus-left">
       <default><![CDATA[['<Super><Control><Alt>Left']]]></default>
-      <summary>Focus the tiled window left (Oculus Desktop)</summary>
+      <summary>Focus the tiled window left (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-focus-right">
       <default><![CDATA[['<Super><Control><Alt>Right']]]></default>
-      <summary>Focus the tiled window right (Oculus Desktop)</summary>
+      <summary>Focus the tiled window right (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-focus-up">
       <default><![CDATA[['<Super><Control><Alt>Up']]]></default>
-      <summary>Focus the tiled window up (Oculus Desktop)</summary>
+      <summary>Focus the tiled window up (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-focus-down">
       <default><![CDATA[['<Super><Control><Alt>Down']]]></default>
-      <summary>Focus the tiled window down (Oculus Desktop)</summary>
+      <summary>Focus the tiled window down (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-move-left">
       <default><![CDATA[['<Super><Shift><Alt>Left']]]></default>
-      <summary>Move the tiled window left (Oculus Desktop)</summary>
+      <summary>Move the tiled window left (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-move-right">
       <default><![CDATA[['<Super><Shift><Alt>Right']]]></default>
-      <summary>Move the tiled window right (Oculus Desktop)</summary>
+      <summary>Move the tiled window right (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-move-up">
       <default><![CDATA[['<Super><Shift><Alt>Up']]]></default>
-      <summary>Move the tiled window up (Oculus Desktop)</summary>
+      <summary>Move the tiled window up (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-move-down">
       <default><![CDATA[['<Super><Shift><Alt>Down']]]></default>
-      <summary>Move the tiled window down (Oculus Desktop)</summary>
+      <summary>Move the tiled window down (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-resize-left">
       <default><![CDATA[['<Super><Control><Shift>Left']]]></default>
-      <summary>Resize the tiled window left (Oculus Desktop)</summary>
+      <summary>Resize the tiled window left (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-resize-right">
       <default><![CDATA[['<Super><Control><Shift>Right']]]></default>
-      <summary>Resize the tiled window right (Oculus Desktop)</summary>
+      <summary>Resize the tiled window right (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-resize-up">
       <default><![CDATA[['<Super><Control><Shift>Up']]]></default>
-      <summary>Resize the tiled window up (Oculus Desktop)</summary>
+      <summary>Resize the tiled window up (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-resize-down">
       <default><![CDATA[['<Super><Control><Shift>Down']]]></default>
-      <summary>Resize the tiled window down (Oculus Desktop)</summary>
+      <summary>Resize the tiled window down (Orbylis Desktop)</summary>
       <description></description>
     </key>
     <key type="as" name="tiling-flip">
       <default><![CDATA[['<Super>r']]]></default>
-      <summary>Flip the split the focused window is in (Oculus Desktop)</summary>
+      <summary>Flip the split the focused window is in (Orbylis Desktop)</summary>
       <description></description>
     </key>
   </schema>
 
-  <schema path="/io/elementary/desktop/wm/animations/" id="io.elementary.desktop.wm.animations">
+  <schema path="/org/orbylis/desktop/wm/animations/" id="org.orbylis.desktop.wm.animations">
     <key type="b" name="enable-animations">
       <default>true</default>
       <summary>Enable Animations</summary>
@@ -389,7 +389,7 @@
     <value nick="toggle-maximized" value="2" />
   </enum>
 
-  <schema path="/io/elementary/desktop/wm/gestures/" id="io.elementary.desktop.wm.gestures">
+  <schema path="/org/orbylis/desktop/wm/gestures/" id="org.orbylis.desktop.wm.gestures">
     <key name="three-finger-pinch" enum="GesturePinch">
       <default>"none"</default>
       <summary>Three-finger pinch gesture</summary>
@@ -431,7 +431,7 @@
     <value nick="tritanopia" value="5"/>
   </enum>
 
-  <schema path="/io/elementary/desktop/wm/accessibility/" id="io.elementary.desktop.wm.accessibility">
+  <schema path="/org/orbylis/desktop/wm/accessibility/" id="org.orbylis.desktop.wm.accessibility">
     <key enum="GalaColorblindnessFilterType" name="colorblindness-correction-filter">
       <default>"none"</default>
       <summary>Colorblind correction filter.</summary>

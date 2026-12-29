@@ -9,8 +9,8 @@
  * Handles enabling/disabling the on-screen keyboard (OSK) and relaying information to it.
  */
 public class Gala.OSKManager : Object {
-    private const string OSK_BUS_NAME = "io.elementary.OSK";
-    private const string OSK_OBJECT_PATH = "/io/elementary/OSK";
+    private const string OSK_BUS_NAME = "org.orbylis.OSK";
+    private const string OSK_OBJECT_PATH = "/org/orbylis/OSK";
 
     private const string OSK_SETTINGS_KEY = "screen-keyboard-enabled";
 

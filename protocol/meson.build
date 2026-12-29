@@ -31,7 +31,7 @@ pantheon_desktop_shell_dep = declare_dependency(
     sources: pantheon_desktop_shell_sources
 )
 
-# Oculus Desktop: xdg-decoration-unstable-v1 (server-side decorations) and ext-idle-notify-v1, both served by Gala.
+# Orbylis Desktop: xdg-decoration-unstable-v1 (server-side decorations) and ext-idle-notify-v1, both served by Gala.
 xdg_decoration_sources = []
 foreach base : ['xdg-shell', 'xdg-decoration-unstable-v1', 'ext-idle-notify-v1']
     protocol_file = files(base + '.xml')
@@ -59,52 +59,52 @@ xdg_decoration_dep = declare_dependency(
     sources: xdg_decoration_sources
 )
 
-# Oculus Desktop: oculus-desktop-shell-v1 (windows drawn on the desktop). Downstream only.
-protocol_file = files('oculus-desktop-shell-v1.xml')
-oculus_desktop_shell_sources = []
-oculus_desktop_shell_sources += custom_target(
-    'oculus-desktop-shell-v1-server-protocol.h',
+# Orbylis Desktop: orbylis-desktop-shell-v1 (windows drawn on the desktop). Downstream only.
+protocol_file = files('orbylis-desktop-shell-v1.xml')
+orbylis_desktop_shell_sources = []
+orbylis_desktop_shell_sources += custom_target(
+    'orbylis-desktop-shell-v1-server-protocol.h',
     command: [ prog_scanner, 'server-header', '@INPUT@', '@OUTPUT@' ],
     input: protocol_file,
-    output: 'oculus-desktop-shell-v1-server-protocol.h',
+    output: 'orbylis-desktop-shell-v1-server-protocol.h',
 )
-oculus_desktop_shell_sources += custom_target(
-    'oculus-desktop-shell-v1-protocol.c',
+orbylis_desktop_shell_sources += custom_target(
+    'orbylis-desktop-shell-v1-protocol.c',
     command: [ prog_scanner, output_type, '@INPUT@', '@OUTPUT@' ],
     input: protocol_file,
-    output: 'oculus-desktop-shell-v1-protocol.c',
+    output: 'orbylis-desktop-shell-v1-protocol.c',
 )
 
-oculus_desktop_shell_dep = declare_dependency(
+orbylis_desktop_shell_dep = declare_dependency(
     dependencies: [
-        vala.find_library('oculus-desktop-shell', dirs: meson.current_source_dir()),
+        vala.find_library('orbylis-desktop-shell', dirs: meson.current_source_dir()),
         dependency('wayland-server'),
     ],
     include_directories: include_directories('.'),
-    sources: oculus_desktop_shell_sources
+    sources: orbylis_desktop_shell_sources
 )
 
-# Oculus Desktop: oculus-contrast-v1 (light or dark text over translucent glass). Downstream only.
-protocol_file = files('oculus-contrast-v1.xml')
-oculus_contrast_sources = []
-oculus_contrast_sources += custom_target(
-    'oculus-contrast-v1-server-protocol.h',
+# Orbylis Desktop: orbylis-contrast-v1 (light or dark text over translucent glass). Downstream only.
+protocol_file = files('orbylis-contrast-v1.xml')
+orbylis_contrast_sources = []
+orbylis_contrast_sources += custom_target(
+    'orbylis-contrast-v1-server-protocol.h',
     command: [ prog_scanner, 'server-header', '@INPUT@', '@OUTPUT@' ],
     input: protocol_file,
-    output: 'oculus-contrast-v1-server-protocol.h',
+    output: 'orbylis-contrast-v1-server-protocol.h',
 )
-oculus_contrast_sources += custom_target(
-    'oculus-contrast-v1-protocol.c',
+orbylis_contrast_sources += custom_target(
+    'orbylis-contrast-v1-protocol.c',
     command: [ prog_scanner, output_type, '@INPUT@', '@OUTPUT@' ],
     input: protocol_file,
-    output: 'oculus-contrast-v1-protocol.c',
+    output: 'orbylis-contrast-v1-protocol.c',
 )
 
-oculus_contrast_dep = declare_dependency(
+orbylis_contrast_dep = declare_dependency(
     dependencies: [
-        vala.find_library('oculus-contrast', dirs: meson.current_source_dir()),
+        vala.find_library('orbylis-contrast', dirs: meson.current_source_dir()),
         dependency('wayland-server'),
     ],
     include_directories: include_directories('.'),
-    sources: oculus_contrast_sources
+    sources: orbylis_contrast_sources
 )

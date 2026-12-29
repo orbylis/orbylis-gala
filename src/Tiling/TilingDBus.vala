@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream (oculus/tiling): not for elementary upstream.
+ * Orbylis Desktop downstream (orbylis/tiling): not for elementary upstream.
  */
 
 /**
@@ -8,7 +8,7 @@
  * to switch it. "Enabled" always means the workspace that is showing now, and it changes when that workspace
  * changes as well as when tiling is toggled.
  */
-[DBus (name = "com.oculusdesktop.gala.Tiling")]
+[DBus (name = "org.orbylis.gala.Tiling")]
 public class Gala.Tiling.TilingDBus : Object {
     [DBus (visible = false)]
     public TilingManager manager { get; construct; }

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  *
  * A window that asks the compositor under test whether light or dark text reads better on its header, and prints every
  * answer. Usage: contrast-client WIDTH HEIGHT [ALPHA [popup]]. The glass it says it paints is black, ALPHA solid.
@@ -13,18 +13,18 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "oculus-contrast-v1-client-protocol.h"
+#include "orbylis-contrast-v1-client-protocol.h"
 
-static struct oculus_contrast_v1 *manager;
-static struct oculus_contrast_region_v1 *region;
+static struct orbylis_contrast_v1 *manager;
+static struct orbylis_contrast_region_v1 *region;
 static GtkWidget *target;
 static int alpha = 128;
 
 static void
 on_global (void *data, struct wl_registry *registry, uint32_t name, const char *interface, uint32_t version)
 {
-  if (strcmp (interface, oculus_contrast_v1_interface.name) == 0)
-    manager = wl_registry_bind (registry, name, &oculus_contrast_v1_interface, 1);
+  if (strcmp (interface, orbylis_contrast_v1_interface.name) == 0)
+    manager = wl_registry_bind (registry, name, &orbylis_contrast_v1_interface, 1);
 }
 
 static void
@@ -35,13 +35,13 @@ on_global_remove (void *data, struct wl_registry *registry, uint32_t name)
 static const struct wl_registry_listener registry_listener = { on_global, on_global_remove };
 
 static void
-on_foreground (void *data, struct oculus_contrast_region_v1 *object, uint32_t foreground)
+on_foreground (void *data, struct orbylis_contrast_region_v1 *object, uint32_t foreground)
 {
   printf ("%u\n", foreground);
   fflush (stdout);
 }
 
-static const struct oculus_contrast_region_v1_listener region_listener = { on_foreground };
+static const struct orbylis_contrast_region_v1_listener region_listener = { on_foreground };
 
 /* Asked again and again: the compositor only takes notice once the window is up, and answers when something changes */
 static gboolean
@@ -54,12 +54,12 @@ ask (gpointer user_data)
 
   if (region == NULL)
     {
-      region = oculus_contrast_v1_get_region (manager, gdk_wayland_surface_get_wl_surface (surface));
-      oculus_contrast_region_v1_add_listener (region, &region_listener, NULL);
+      region = orbylis_contrast_v1_get_region (manager, gdk_wayland_surface_get_wl_surface (surface));
+      orbylis_contrast_region_v1_add_listener (region, &region_listener, NULL);
     }
 
-  oculus_contrast_region_v1_set_glass (region, 0, 0, 0, alpha);
-  oculus_contrast_region_v1_set_region (region, 0, 0, 0, 48);
+  orbylis_contrast_region_v1_set_glass (region, 0, 0, 0, alpha);
+  orbylis_contrast_region_v1_set_region (region, 0, 0, 0, 48);
   gtk_widget_queue_draw (target);
 
   return G_SOURCE_CONTINUE;

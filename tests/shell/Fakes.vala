@@ -1,10 +1,10 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 /** Stands in for gala-daemon on the private session bus, and records what the shell asks of it. */
-[DBus (name = "com.oculusdesktop.gala.daemon")]
+[DBus (name = "org.orbylis.gala.daemon")]
 public class Gala.FakeDaemon : Object {
     [DBus (visible = false)]
     public int window_menus = 0;
@@ -31,10 +31,10 @@ public class Gala.FakeDaemon : Object {
 
     [DBus (visible = false)]
     public void own () {
-        owner_id = Bus.own_name (BusType.SESSION, "com.oculusdesktop.gala.daemon", NONE, (connection) => {
+        owner_id = Bus.own_name (BusType.SESSION, "org.orbylis.gala.daemon", NONE, (connection) => {
             bus = connection;
             try {
-                registration_id = connection.register_object ("/com/oculusdesktop/gala/daemon", this);
+                registration_id = connection.register_object ("/org/orbylis/gala/daemon", this);
             } catch (Error e) {
                 error (e.message);
             }

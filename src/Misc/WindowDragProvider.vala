@@ -5,7 +5,7 @@
  * Authored by: Leonhard Kargl <leo.kargl@proton.me>
  */
 
-[DBus (name = "com.oculusdesktop.gala.WindowDragProvider")]
+[DBus (name = "org.orbylis.gala.WindowDragProvider")]
 public class Gala.WindowDragProvider : Object {
     private static GLib.Once<WindowDragProvider> instance;
     public static WindowDragProvider get_instance () {

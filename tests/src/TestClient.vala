@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream (oculus/tiling).
+ * Orbylis Desktop downstream (orbylis/tiling).
  */
 
 /**

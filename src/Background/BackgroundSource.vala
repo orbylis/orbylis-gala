@@ -47,7 +47,7 @@ public class Gala.BackgroundSource : Object {
         monitor_manager = display.get_context ().get_backend ().get_monitor_manager ();
         monitor_manager.monitors_changed.connect (monitors_changed);
 
-        gala_background_settings = new GLib.Settings ("io.elementary.desktop.background");
+        gala_background_settings = new GLib.Settings ("org.orbylis.desktop.background");
         gala_background_settings.changed["dim-wallpaper-in-dark-style"].connect (() => changed ());
 
         Drawing.StyleManager.get_instance ().notify["prefers-color-scheme"].connect (() => changed ());

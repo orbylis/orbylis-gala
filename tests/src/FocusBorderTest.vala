@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 /** The accent border of the focused window, on real windows. */
@@ -8,7 +8,7 @@ public class Gala.FocusBorderTest : WindowTestCase {
     private Settings theme;
 
     construct {
-        theme = new Settings ("io.elementary.settings-daemon.interface");
+        theme = new Settings ("org.orbylis.settings-daemon.interface");
         add_test ("follows the focused window under Tokyo", test_follows_focus);
         add_test ("the screen's corners are square under Tokyo", test_screen_corners);
         add_test ("a blur taken off its actor ignores a change of theme", test_detached_blur);

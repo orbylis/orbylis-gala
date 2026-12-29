@@ -32,7 +32,7 @@ public class Gala.HideTracker : Object {
     }
 
     static construct {
-        behavior_settings = new GLib.Settings ("io.elementary.desktop.wm.behavior");
+        behavior_settings = new GLib.Settings ("org.orbylis.desktop.wm.behavior");
     }
 
     construct {

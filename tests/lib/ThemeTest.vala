@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop downstream.
+ * Orbylis Desktop downstream.
  */
 
 public class Gala.ThemeTest : TestCase {
@@ -58,7 +58,7 @@ public class Gala.ThemeTest : TestCase {
 
     private void test_style_manager () {
         unowned var style = Drawing.StyleManager.get_instance ();
-        var theme = new Settings ("io.elementary.settings-daemon.interface");
+        var theme = new Settings ("org.orbylis.settings-daemon.interface");
         var changes = 0;
         var handler = style.theme_changed.connect (() => changes++);
 

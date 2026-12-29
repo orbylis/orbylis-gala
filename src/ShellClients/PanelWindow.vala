@@ -89,7 +89,7 @@ public class Gala.PanelWindow : ShellWindow, RootTarget {
 
         // The dock can be put on another display; the top panel always stays on the primary one
         if (behavior_settings == null) {
-            behavior_settings = new GLib.Settings ("io.elementary.desktop.wm.behavior");
+            behavior_settings = new GLib.Settings ("org.orbylis.desktop.wm.behavior");
         }
         behavior_settings.changed["dock-monitor"].connect (on_target_monitor_changed);
         window.display.get_context ().get_backend ().get_monitor_manager ().monitors_changed.connect (on_target_monitor_changed);

@@ -1,5 +1,5 @@
 # Gala
-A window & compositing manager based on libmutter, for use with Oculus Desktop.
+A window & compositing manager based on libmutter, for use with Orbylis Desktop.
 
 Based on upstream work by elementary, Inc. ([elementary/gala](https://github.com/elementary/gala)).
 

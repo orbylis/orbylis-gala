@@ -29,7 +29,7 @@ public class Gala.Zoom : Object, GestureTarget, RootTarget {
 
     construct {
         unowned var display = wm.get_display ();
-        var schema = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+        var schema = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
 
         display.add_keybinding ("zoom-in", schema, NONE, zoom_in);
         display.add_keybinding ("zoom-out", schema, NONE, zoom_out);
@@ -40,7 +40,7 @@ public class Gala.Zoom : Object, GestureTarget, RootTarget {
         gesture_controller.add_trigger (new GlobalTrigger (ZOOM, wm));
         add_gesture_controller (gesture_controller);
 
-        behavior_settings = new GLib.Settings ("io.elementary.desktop.wm.behavior");
+        behavior_settings = new GLib.Settings ("org.orbylis.desktop.wm.behavior");
 
         var scroll_action = new SuperScrollAction (display);
         scroll_action.triggered.connect (handle_super_scroll);

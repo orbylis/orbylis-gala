@@ -3,19 +3,19 @@
  *
  * Keeps the greeter's last frame on screen across the swap to the user's session (docs/adr/0035-afterimage.md).
  *
- * In the greeter's compositor, Prepare () unblurs the wallpaper, writes what is on screen to /run/oculus-afterimage and
- * has oculus-afterimage paint it into the framebuffer, which the kernel puts back when this compositor exits.
+ * In the greeter's compositor, Prepare () unblurs the wallpaper, writes what is on screen to /run/orbylis-afterimage and
+ * has orbylis-afterimage paint it into the framebuffer, which the kernel puts back when this compositor exits.
  * In the user's compositor, the same frame is shown on top of everything while the shell starts, then fades away and
  * the dock and the rest of the indicators come in.
  *
- * At boot the greeter's compositor does the same with what the boot splash showed: oculus-afterimage keeps a copy
+ * At boot the greeter's compositor does the same with what the boot splash showed: orbylis-afterimage keeps a copy
  * of it, which is on top from the first frame and fades away when the login window is there.
  */
-[DBus (name = "com.oculusdesktop.gala.Afterimage")]
+[DBus (name = "org.orbylis.gala.Afterimage")]
 public class Gala.Afterimage : GLib.Object {
     // Only the tests put them anywhere else
-    internal static string directory = "/run/oculus-afterimage";
-    internal static string socket = "/run/oculus-afterimage/hold.sock";
+    internal static string directory = "/run/orbylis-afterimage";
+    internal static string socket = "/run/orbylis-afterimage/hold.sock";
     private const uint UNBLUR_MS = 300;
     private const uint FADE_OUT_MS = 550;
     // Safety: a panel that never shows must not leave a frozen picture on the screen
@@ -52,10 +52,10 @@ public class Gala.Afterimage : GLib.Object {
         instance = new Afterimage (wm, lock_screen);
 
         Bus.own_name (
-            SESSION, "com.oculusdesktop.gala.Afterimage", NONE,
+            SESSION, "org.orbylis.gala.Afterimage", NONE,
             (connection) => {
                 try {
-                    connection.register_object ("/com/oculusdesktop/gala/Afterimage", instance);
+                    connection.register_object ("/org/orbylis/gala/Afterimage", instance);
                 } catch (Error e) {
                     warning ("Cannot export the afterimage service: %s", e.message);
                 }
@@ -236,7 +236,7 @@ public class Gala.Afterimage : GLib.Object {
     // --- at boot --------------------------------------------------------------------------------------------------
 
     /**
-     * Puts the copy of the boot splash on each monitor of its size, and tells oculus-afterimage to end the splash once
+     * Puts the copy of the boot splash on each monitor of its size, and tells orbylis-afterimage to end the splash once
      * a frame of this compositor's own is on the screen. Returns whether there was a splash to show.
      */
     private bool show_splash () {

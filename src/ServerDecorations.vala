@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Oculus Desktop: server-side window decorations (xdg-decoration-unstable-v1). Downstream only.
+ * Orbylis Desktop: server-side window decorations (xdg-decoration-unstable-v1). Downstream only.
  * Why: Qt, SDL and libdecor clients ask the compositor for decorations; without the protocol each
  * toolkit draws its own, so titlebars look inconsistent. Mutter derives a Wayland window's frame
  * only from the client geometry, so this needs the patched libmutter that adds
@@ -10,10 +10,10 @@
  */
 
 namespace Gala {
-    [CCode (cname = "meta_window_set_server_frame_inset", cheader_filename = "oculus-mutter-compat.h")]
+    [CCode (cname = "meta_window_set_server_frame_inset", cheader_filename = "orbylis-mutter-compat.h")]
     private extern void set_server_frame_inset (Meta.Window window, int left, int right, int top, int bottom);
 
-    [CCode (cname = "oculus_wayland_surface_get_window", cheader_filename = "oculus-mutter-compat.h")]
+    [CCode (cname = "orbylis_wayland_surface_get_window", cheader_filename = "orbylis-mutter-compat.h")]
     private extern unowned Meta.Window? wayland_surface_get_window (GLib.Object surface);
 
     private static Xdg.Decoration.ManagerInterface decoration_manager_interface;

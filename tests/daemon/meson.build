@@ -1,7 +1,7 @@
 test(
     'DaemonStartup',
     executable(
-        'com.oculusdesktop.gala.daemon-test',
+        'org.orbylis.gala.daemon-test',
         'StartupTest.vala',
         gala_daemon_sources,
         config_header,

@@ -1,13 +1,13 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 namespace Gala {
-    [CCode (cname = "meta_window_get_sandbox_app_id", cheader_filename = "oculus-mutter-compat.h")]
+    [CCode (cname = "meta_window_get_sandbox_app_id", cheader_filename = "orbylis-mutter-compat.h")]
     private extern unowned string? get_sandbox_app_id (Meta.Window window);
 
-    [CCode (cname = "meta_window_resolve_layer_shell_approval", cheader_filename = "oculus-mutter-compat.h")]
+    [CCode (cname = "meta_window_resolve_layer_shell_approval", cheader_filename = "orbylis-mutter-compat.h")]
     private extern void resolve_layer_shell_approval (Meta.Window window, bool allow);
 
     private static void on_layer_shell_approval_requested (Meta.Window window, void* user_data) {
@@ -18,13 +18,13 @@ namespace Gala {
 /**
  * Mutter holds the layer surface of a sandboxed app that was not granted layer-shell. This asks the user, with the
  * portal dialog of the desktop, and tells mutter the answer. "Remember" is kept in the user's grants, the same
- * desktop file keys mutter reads when the app connects (X-KDE-Wayland-Interfaces, X-Oculus-Wayland-Denied).
+ * desktop file keys mutter reads when the app connects (X-KDE-Wayland-Interfaces, X-Orbylis-Wayland-Denied).
  */
 public class Gala.LayerShellApproval : Object {
     private const string INTERFACE = "zwlr_layer_shell_v1";
     private const string PROMPT_NAME = "org.freedesktop.impl.portal.desktop.pantheon";
-    private const string PROMPT_PATH = "/com/oculusdesktop/LayerShellPrompt";
-    private const string PROMPT_INTERFACE = "com.oculusdesktop.LayerShellPrompt";
+    private const string PROMPT_PATH = "/org/orbylis/LayerShellPrompt";
+    private const string PROMPT_INTERFACE = "org.orbylis.LayerShellPrompt";
     private const int TIMEOUT_MS = 120 * 1000; // nobody there: no
 
     private const uint32 ALLOW_ONCE = 0;
@@ -90,7 +90,7 @@ public class Gala.LayerShellApproval : Object {
             return;
         }
 
-        var dir = Path.build_filename (Environment.get_user_config_dir (), "oculus-desktop", "wayland-grants");
+        var dir = Path.build_filename (Environment.get_user_config_dir (), "orbylis-desktop", "wayland-grants");
         var path = Path.build_filename (dir, app_id + ".desktop");
         var file = new KeyFile ();
 
@@ -103,7 +103,7 @@ public class Gala.LayerShellApproval : Object {
             }
 
             set_member (file, "X-KDE-Wayland-Interfaces", allow);
-            set_member (file, "X-Oculus-Wayland-Denied", !allow);
+            set_member (file, "X-Orbylis-Wayland-Denied", !allow);
             file.save_to_file (path);
         } catch (Error e) {
             warning ("Could not save the layer-shell choice for %s: %s", app_id, e.message);

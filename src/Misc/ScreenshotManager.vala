@@ -13,7 +13,7 @@ private interface DBusDaemon : Object {
 [DBus (name="org.gnome.Shell.Screenshot")]
 public class Gala.ScreenshotManager : Object {
     private const string PORTAL_BUS_NAME = "org.freedesktop.impl.portal.desktop.pantheon";
-    private const string SCREENSHOT_BUS_NAME = "com.oculusdesktop.screenshot";
+    private const string SCREENSHOT_BUS_NAME = "org.orbylis.screenshot";
     private const string EXTENSION = ".png";
     private const int UNCONCEAL_TEXT_TIMEOUT = 2000;
 
@@ -79,7 +79,7 @@ public class Gala.ScreenshotManager : Object {
         desktop_settings = new Settings ("org.gnome.desktop.interface");
         notifications_id_to_path = new GLib.HashTable<uint32, string> (GLib.direct_hash, GLib.direct_equal);
 
-        var keybinding_settings = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+        var keybinding_settings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
         unowned var display = wm.get_display ();
         display.add_keybinding ("screenshot", keybinding_settings, IGNORE_AUTOREPEAT, handle_screenshot);
         display.add_keybinding ("interactive-screenshot", keybinding_settings, IGNORE_AUTOREPEAT, handle_screenshot);

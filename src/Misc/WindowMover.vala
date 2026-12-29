@@ -22,7 +22,7 @@ public class Gala.WindowMover : Object {
     }
 
     construct {
-        behavior_settings = new Settings ("io.elementary.desktop.wm.behavior");
+        behavior_settings = new Settings ("org.orbylis.desktop.wm.behavior");
         old_workspaces = new HashTable<Meta.Window, int> (null, null);
         queued_moves = new HashTable<Meta.Window, uint> (null, null);
 

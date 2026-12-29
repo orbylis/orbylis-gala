@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Oculus Desktop: server bindings for xdg-decoration-unstable-v1. Downstream only.
+ * Orbylis Desktop: server bindings for xdg-decoration-unstable-v1. Downstream only.
  */
 
 namespace Xdg.Decoration {

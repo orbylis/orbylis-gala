@@ -30,7 +30,7 @@ public class Gala.KeyboardManager : Object {
 
         display.modifiers_accelerator_activated.connect (() => switch_input_source (false));
 
-        var keybinding_settings = new GLib.Settings ("io.elementary.desktop.wm.keybindings");
+        var keybinding_settings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
         display.add_keybinding ("switch-input-source", keybinding_settings, IGNORE_AUTOREPEAT, handle_keybinding);
         display.add_keybinding ("switch-input-source-backward", keybinding_settings, IGNORE_AUTOREPEAT, handle_keybinding);
     }
