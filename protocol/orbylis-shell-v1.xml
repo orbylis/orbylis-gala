@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="orbylis_shell_v1">
+  <copyright><![CDATA[
+    SPDX-FileCopyrightText: 2023 Corentin Noël <tintou@noel.tf>
+
+    SPDX-License-Identifier: LGPL-2.1-or-later
+  ]]></copyright>
+
+  <interface name="org_orbylis_shell_v1" version="1">
+    <description summary="get more control over a surface">
+      This interface is used by the Pantheon Wayland shell to communicate with
+      the compositor.
+    </description>
+
+    <!-- Opcodes 0 and 1 were get_panel and get_widget. Panels and widgets now use wlr-layer-shell and
+         orbylis-desktop-shell-v1. The slots stay so that the opcodes of the requests below do not change:
+         clients built before the removal keep working with a compositor built after it. -->
+    <request name="removed_get_panel">
+      <description summary="removed, do not use">
+        Removed. Sending this request is a protocol error.
+      </description>
+    </request>
+
+    <request name="removed_get_widget">
+      <description summary="removed, do not use">
+        Removed. Sending this request is a protocol error.
+      </description>
+    </request>
+
+    <request name="get_extended_behavior">
+      <description summary="create a desktop-specific surface from a surface">
+        Create a desktop-specific surface from an existing surface.
+      </description>
+      <arg name="output" type="new_id" interface="org_orbylis_extended_behavior_v1"/>
+      <arg name="surface" type="object" interface="wl_surface"/>
+    </request>
+
+    <request name="get_greeter">
+      <description summary="create a greeter surface from a surface">
+        Create a greeter surface from an existing surface.
+      </description>
+      <arg name="output" type="new_id" interface="org_orbylis_greeter_v1"/>
+      <arg name="surface" type="object" interface="wl_surface"/>
+    </request>
+  </interface>
+
+  <interface name="org_orbylis_extended_behavior_v1" version="1">
+    <request name="destroy" type="destructor"/>
+    <request name="set_keep_above">
+      <description summary="set keep above">
+        Tell the shell to keep the surface above on all workspaces
+      </description>
+    </request>
+
+    <request name="make_centered">
+      <description summary="requests to keep the surface centered">
+        Request to keep the surface centered. This will cause keyboard focus
+        to not be granted automatically but having to be requested via focus.
+      </description>
+    </request>
+
+    <request name="focus">
+      <description summary="request keyboard focus">
+        Request keyboard focus, taking it away from any other window.
+        Keyboard focus must always be manually be requested and is
+        - in contrast to normal windows - never automatically granted
+        by the compositor.
+      </description>
+    </request>
+
+    <request name="make_modal">
+      <description summary="requests to make a surface system modal">
+        This will block all user input outside the surface and most system shortcuts.
+      </description>
+
+      <arg name="dim" type="uint" summary="1 to dim, 0 to not dim"/>
+    </request>
+
+    <request name="make_monitor_label">
+      <description summary="makes the surface a monitor label for the given monitor">
+        Request to make the surface a monitor label for the given monitor. The surface will be placed
+        in the top left corner of the monitor and will be kept above other surfaces.
+      </description>
+
+      <arg name="monitor_index" type="int" summary="the index of the monitor this surface should label"/>
+    </request>
+  </interface>
+
+  <interface name="org_orbylis_greeter_v1" version="1">
+    <request name="destroy" type="destructor"/>
+
+    <request name="make_greeter">
+      <description summary="make greeter">
+        Request to make the surface a Greeter window, which will be displayed bellow other windows
+        when running in greeter compositor mode.
+      </description>
+    </request>
+  </interface>
+</protocol>

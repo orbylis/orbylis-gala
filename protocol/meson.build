@@ -22,9 +22,25 @@ pantheon_desktop_shell_sources += custom_target(
 	output: 'pantheon-desktop-shell-protocol.c',
 )
 
+# The same protocol under our own names. Gala offers both: programs made for elementary bind the one above.
+protocol_file = files('orbylis-shell-v1.xml')
+pantheon_desktop_shell_sources += custom_target(
+    'orbylis-shell-v1-server-protocol.h',
+    command: [ prog_scanner, 'server-header', '@INPUT@', '@OUTPUT@' ],
+    input: protocol_file,
+    output: 'orbylis-shell-v1-server-protocol.h',
+)
+pantheon_desktop_shell_sources += custom_target(
+    'orbylis-shell-v1-protocol.c',
+    command: [ prog_scanner, output_type, '@INPUT@', '@OUTPUT@' ],
+    input: protocol_file,
+    output: 'orbylis-shell-v1-protocol.c',
+)
+
 pantheon_desktop_shell_dep = declare_dependency(
     dependencies: [
         vala.find_library('pantheon-desktop-shell', dirs: meson.current_source_dir()),
+        vala.find_library('orbylis-shell', dirs: meson.current_source_dir()),
         dependency('wayland-server'),
     ],
     include_directories: include_directories('.'),

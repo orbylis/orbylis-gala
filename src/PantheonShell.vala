@@ -18,6 +18,7 @@ namespace Gala {
     private static Pantheon.Desktop.ExtendedBehaviorInterface wayland_pantheon_extended_behavior_interface;
     private static Pantheon.Desktop.GreeterInterface wayland_pantheon_greeter_interface;
     private static Wl.Global shell_global;
+    private static Wl.Global orbylis_shell_global;
 
     public void init_pantheon_shell (Meta.Context context) {
         unowned Wl.Display? wl_disp = get_display_from_context (context);
@@ -52,6 +53,11 @@ namespace Gala {
 
         shell_global = Wl.Global.create (wl_disp, ref Pantheon.Desktop.ShellInterface.iface, 1, (client, version, id) => {
             unowned var resource = client.create_resource (ref Pantheon.Desktop.ShellInterface.iface, (int) version, id);
+            resource.set_implementation (&wayland_pantheon_shell_interface, null, (res) => {});
+        });
+
+        orbylis_shell_global = Wl.Global.create (wl_disp, ref Orbylis.Shell.shell_interface, 1, (client, version, id) => {
+            unowned var resource = client.create_resource (ref Orbylis.Shell.shell_interface, (int) version, id);
             resource.set_implementation (&wayland_pantheon_shell_interface, null, (res) => {});
         });
     }
@@ -94,6 +100,10 @@ namespace Gala {
         }
     }
 
+    private static bool is_elementary_shell (Wl.Resource shell) {
+        return shell.get_class () == "io_elementary_pantheon_shell_v1"; // orbylis-keep
+    }
+
     static void unref_obj_on_destroy (Wl.Resource resource) {
         resource.get_user_data<GLib.Object> ().unref ();
     }
@@ -118,11 +128,10 @@ namespace Gala {
         }
 
         eb_surface = new ExtendedBehaviorSurface (wayland_surface);
-        unowned var eb_resource = client.create_resource (
-            ref Pantheon.Desktop.ExtendedBehaviorInterface.iface,
-            resource.get_version (),
-            output
-        );
+        // Of the same family as the shell it was asked of
+        unowned var eb_resource = is_elementary_shell (resource)
+            ? client.create_resource (ref Pantheon.Desktop.ExtendedBehaviorInterface.iface, resource.get_version (), output)
+            : client.create_resource (ref Orbylis.Shell.extended_behavior_interface, resource.get_version (), output);
         eb_resource.set_implementation (
             &wayland_pantheon_extended_behavior_interface,
             eb_surface.ref (),
@@ -147,11 +156,10 @@ namespace Gala {
         }
 
         greeter_surface = new GreeterSurface (wayland_surface);
-        unowned var greeter_resource = client.create_resource (
-            ref Pantheon.Desktop.GreeterInterface.iface,
-            resource.get_version (),
-            output
-        );
+        // Of the same family as the shell it was asked of
+        unowned var greeter_resource = is_elementary_shell (resource)
+            ? client.create_resource (ref Pantheon.Desktop.GreeterInterface.iface, resource.get_version (), output)
+            : client.create_resource (ref Orbylis.Shell.greeter_interface, resource.get_version (), output);
         greeter_resource.set_implementation (
             &wayland_pantheon_greeter_interface,
             greeter_surface.ref (),
