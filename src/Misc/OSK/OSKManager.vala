@@ -22,6 +22,9 @@ public class Gala.OSKManager : Object {
 
     private OSKProxy? osk;
     private OSKReceiver? receiver;
+    // Kept for as long as the manager: the keyboard also goes away while the session is ending, when mutter has
+    // already stopped its input thread and releasing the device crashes
+    private Clutter.VirtualInputDevice? virtual_device;
 
     private bool enabled = false;
 
@@ -59,7 +62,11 @@ public class Gala.OSKManager : Object {
             return;
         }
 
-        receiver = new OSKReceiver (seat, osk);
+        if (virtual_device == null) {
+            virtual_device = seat.create_virtual_device (KEYBOARD_DEVICE);
+        }
+
+        receiver = new OSKReceiver (virtual_device, osk);
 
         osk.set_enabled.begin (enabled);
         osk.set_input_purpose.begin (input_purpose);

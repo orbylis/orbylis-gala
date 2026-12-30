@@ -10,18 +10,14 @@
  * the OSK and forwards it.
  */
 public class Gala.OSKReceiver : Object {
-    public Clutter.Seat seat { private get; construct; }
+    public Clutter.VirtualInputDevice virtual_device { private get; construct; }
     public OSKProxy osk { private get; construct; }
 
-    private Clutter.VirtualInputDevice virtual_device;
-
-    public OSKReceiver (Clutter.Seat seat, OSKProxy osk) {
-        Object (seat: seat, osk: osk);
+    public OSKReceiver (Clutter.VirtualInputDevice virtual_device, OSKProxy osk) {
+        Object (virtual_device: virtual_device, osk: osk);
     }
 
     construct {
-        virtual_device = seat.create_virtual_device (KEYBOARD_DEVICE);
-
         osk.keyval_pressed.connect (on_keyval_pressed);
         osk.keyval_released.connect (on_keyval_released);
     }
