@@ -257,6 +257,10 @@ namespace Gala {
             display.add_keybinding ("terminal", keybinding_settings, IGNORE_AUTOREPEAT, () => launch_action (ActionKeys.TERMINAL_ACTION));
             // Orbylis Desktop: the coding agent (orbylis-agent), in a terminal
             display.add_keybinding ("ai-agent", keybinding_settings, IGNORE_AUTOREPEAT, launch_ai_agent);
+            // Orbylis Desktop: the assistant (orbylis-orby); pressed again in front of it, it goes away
+            display.add_keybinding ("orby", keybinding_settings, IGNORE_AUTOREPEAT, launch_orby);
+            // Orbylis Desktop: held down, it talks to Orby
+            setup_orby_talk (keybinding_settings);
 
             // NON_MASKABLE: games that grab the keyboard must not be able to swallow this one
             display.add_keybinding ("minimize-all", keybinding_settings, IGNORE_AUTOREPEAT | NON_MASKABLE, toggle_minimize_all_windows);
@@ -432,21 +436,79 @@ namespace Gala {
         }
 
         private void launch_ai_agent () {
-            // AI is one per-user switch (AI Settings): with it off the shortcut does nothing, and says nothing
+            launch_ai_app ("org.orbylis.agent.desktop", "The coding agent launcher is not installed");
+        }
+
+        private uint orby_talk_action = 0;
+        private bool orby_talking = false;
+
+        /* Held to talk: a plain keybinding reports only the press, so the key is grabbed with its release as well */
+        private void setup_orby_talk (GLib.Settings keybindings) {
+            keybindings.changed["orby-talk"].connect (() => grab_orby_talk (keybindings));
+            grab_orby_talk (keybindings);
+            unowned var display = get_display ();
+            display.accelerator_activated.connect ((action) => {
+                if (action == orby_talk_action && orby_talk_action != 0 && !is_modal () && ai_enabled ()) {
+                    orby_talking = true;
+                    call_orby.begin ("TalkStart");
+                }
+            });
+            display.accelerator_deactivated.connect ((action) => {
+                if (action == orby_talk_action && orby_talking) {
+                    orby_talking = false;
+                    call_orby.begin ("TalkStop");
+                }
+            });
+        }
+
+        private void grab_orby_talk (GLib.Settings keybindings) {
+            unowned var display = get_display ();
+            if (orby_talk_action != 0) {
+                display.ungrab_accelerator (orby_talk_action);
+                orby_talk_action = 0;
+            }
+
+            var accelerators = keybindings.get_strv ("orby-talk");
+            if (accelerators.length > 0 && accelerators[0] != "") {
+                orby_talk_action = display.grab_accelerator (accelerators[0], Meta.KeyBindingFlags.TRIGGER_RELEASE);
+            }
+        }
+
+        /* Orby is started for it when it is not running; the messages keep their order */
+        private async void call_orby (string method) {
+            try {
+                var bus = yield Bus.get (BusType.SESSION);
+                yield bus.call ("org.orbylis.orby", "/org/orbylis/orby/Voice", "org.orbylis.orby.Voice1", method, null, null,
+                                DBusCallFlags.NONE, 30000);
+            } catch (Error e) {
+                debug ("Orby is not there: %s", e.message);
+            }
+        }
+
+        private void launch_orby () {
+            launch_ai_app ("org.orbylis.orby.desktop", "Orby is not installed");
+        }
+
+        private static bool ai_enabled () {
             var schemas = SettingsSchemaSource.get_default ();
-            if (schemas != null && schemas.lookup ("org.orbylis.ai", true) != null
-                && !new GLib.Settings ("org.orbylis.ai").get_boolean ("enabled")) {
+            return schemas == null || schemas.lookup ("org.orbylis.ai", true) == null
+                || new GLib.Settings ("org.orbylis.ai").get_boolean ("enabled");
+        }
+
+        private void launch_ai_app (string desktop_id, string missing) {
+            // AI is one per-user switch (AI Settings): with it off the shortcut does nothing, and says nothing
+            if (!ai_enabled ()) {
                 return;
             }
 
-            var agent = new DesktopAppInfo ("org.orbylis.agent.desktop");
-            if (agent == null) {
-                warning ("The coding agent launcher is not installed");
+            var app = new DesktopAppInfo (desktop_id);
+            if (app == null) {
+                warning (missing);
                 return;
             }
 
             try {
-                agent.launch (null, null);
+                app.launch (null, null);
             } catch (Error e) {
                 warning (e.message);
             }

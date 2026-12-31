@@ -225,6 +225,14 @@
       <default><![CDATA[['<Super><Shift>a']]]></default>
       <summary>Open the coding agent (Orbylis Desktop)</summary>
     </key>
+    <key type="as" name="orby">
+      <default><![CDATA[['<Super>Space']]]></default>
+      <summary>Open Orby, the assistant (Orbylis Desktop)</summary>
+    </key>
+    <key type="as" name="orby-talk">
+      <default><![CDATA[['<Super><Alt>v']]]></default>
+      <summary>Hold to talk to Orby (Orbylis Desktop)</summary>
+    </key>
     <key name="screenshot" type="as">
       <default><![CDATA[['Print']]]></default>
       <summary>Take a screenshot</summary>
@@ -254,12 +262,12 @@
       <summary>Copy a screenshot of an area to clipboard</summary>
     </key>
     <key type="as" name="switch-input-source">
-      <default><![CDATA[['<Super>Space']]]></default>
+      <default><![CDATA[['<Super><Alt>Space']]]></default>
       <summary>Cycle to next keyboard layout</summary>
       <description></description>
     </key>
     <key type="as" name="switch-input-source-backward">
-      <default><![CDATA[['<Super><Shift>Space']]]></default>
+      <default><![CDATA[['<Super><Alt><Shift>Space']]]></default>
       <summary>Cycle to previous keyboard layout</summary>
       <description></description>
     </key>
