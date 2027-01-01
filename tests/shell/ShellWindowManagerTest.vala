@@ -3,6 +3,21 @@
  * Orbylis Desktop downstream.
  */
 
+/* What the shell asks of Orby while its talk key is held */
+[DBus (name = "org.orbylis.orby.Voice1")]
+public class Gala.FakeOrbyVoice : Object {
+    [DBus (visible = false)]
+    public string calls = "";
+
+    public void talk_start () throws DBusError, IOError {
+        calls += "start;";
+    }
+
+    public void talk_stop () throws DBusError, IOError {
+        calls += "stop;";
+    }
+}
+
 /** Window and workspace actions of the shell, driven by its keybindings and actions. */
 public class Gala.ShellWindowManagerTest : ShellTestCase {
     construct {
@@ -13,6 +28,7 @@ public class Gala.ShellWindowManagerTest : ShellTestCase {
         add_test ("minimize-all-and-back", test_minimize_all);
         add_test ("minimize-into-the-dock-icon", test_minimize_to_dock);
         add_test ("launch-actions", test_launch_actions);
+        add_test ("orby-shortcuts", test_orby_shortcuts);
         add_test ("tile-preview", test_tile_preview);
         add_test ("modal-proxy", test_modal);
         add_test ("fullscreen-and-unfullscreen", test_fullscreen);
@@ -311,6 +327,46 @@ public class Gala.ShellWindowManagerTest : ShellTestCase {
         }
 
         assert_cmpstr (program_log ("run-terminal"), CompareOperator.EQ, "--new\n");
+    }
+
+    private void test_orby_shortcuts () {
+        var bindings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
+        bindings.set_strv ("orby", { "<Super>F10" });
+        bindings.set_strv ("orby-talk", { "<Super>F11" });
+        sleep (100);
+
+        // Not fake_app: GLib keeps the data folder of the first test of the run
+        fake_program ("fake-orby");
+        var applications = Path.build_filename (Environment.get_user_data_dir (), "applications");
+        DirUtils.create_with_parents (applications, 0700);
+        write_file (Path.build_filename (applications, "org.orbylis.orby.desktop"),
+            "[Desktop Entry]\nType=Application\nName=Orby\nExec=%s\n".printf (Environment.find_program_in_path ("fake-orby")));
+        wait_for (() => new DesktopAppInfo ("org.orbylis.orby.desktop") != null);
+        press ({ Clutter.Key.Super_L, Clutter.Key.F10 });
+        wait_for (() => program_log ("fake-orby") != "");
+
+        var orby = new FakeOrbyVoice ();
+        try {
+            var session = Bus.get_sync (BusType.SESSION);
+            session.register_object ("/org/orbylis/orby/Voice", orby);
+            own_name (session, "org.orbylis.orby");
+        } catch (Error e) {
+            error (e.message);
+        }
+
+        // Held, not pressed: the release is what ends it
+        key_down (Clutter.Key.Super_L);
+        key_down (Clutter.Key.F11);
+        wait_for (() => orby.calls == "start;");
+        key_up (Clutter.Key.F11);
+        key_up (Clutter.Key.Super_L);
+        wait_for (() => orby.calls == "start;stop;");
+
+        // Turned off, the keys do nothing
+        bindings.set_strv ("orby-talk", {});
+        sleep (100);
+        press ({ Clutter.Key.Super_L, Clutter.Key.F11 });
+        assert_cmpstr (orby.calls, CompareOperator.EQ, "start;stop;");
     }
 
     private void test_tile_preview () {
