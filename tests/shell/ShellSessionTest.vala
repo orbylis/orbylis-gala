@@ -323,6 +323,28 @@ public class Gala.ShellSessionTest : ShellTestCase {
         assert_false (FileUtils.test (marker, FileTest.EXISTS));
         unlock ();
 
+        // Someone at this computer: locked, and the agent is told to end the session, once
+        porthole (true, true);
+        wait_for (() => !locker.is_locked && !locker.in_greeter);
+        var told = 0;
+        try {
+            var bus = Bus.get_sync (BusType.SESSION);
+            var watch = bus.signal_subscribe (null, "org.orbylis.gala.RemoteAccess", "PortholeLocalInput",
+                "/org/orbylis/gala/RemoteAccess", null, DBusSignalFlags.NONE, () => { told++; });
+            RemoteAccessManager.all_input_is_local = true;
+            press ({ Clutter.Key.space });
+            wait_for (() => told > 0 && remote_flag ("GetLocked"));
+            press ({ Clutter.Key.space });
+            settle ();
+            assert_cmpint (told, CompareOperator.EQ, 1);
+            RemoteAccessManager.all_input_is_local = false;
+            bus.signal_unsubscribe (watch);
+        } catch (Error e) {
+            assert_no_error (e);
+        }
+        porthole (false, false);
+        unlock ();
+
         // Not while another remote desktop client is there
         try {
             var other = new DBusConnection.for_address_sync (
