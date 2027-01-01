@@ -18,11 +18,11 @@ public class Gala.BackgroundBlurEffect : Clutter.Effect {
     private int texture_width;
     private int texture_height;
 
-    private Cogl.Framebuffer background_framebuffer;
+    private Cogl.Framebuffer? background_framebuffer;
     private Cogl.Pipeline? background_pipeline;
     private Cogl.Texture background_texture;
 
-    private Cogl.Framebuffer round_framebuffer;
+    private Cogl.Framebuffer? round_framebuffer;
     private Cogl.Pipeline? round_pipeline;
     private Cogl.Texture round_texture;
     private int round_clip_radius_location;
@@ -30,9 +30,9 @@ public class Gala.BackgroundBlurEffect : Clutter.Effect {
 
     // The blur's own passes. Clutter.BlurNode allocates its textures, framebuffers and pipelines anew for every
     // frame, which cost more than drawing them; these are kept until the size changes
-    private Cogl.Framebuffer source_framebuffer;
-    private Cogl.Framebuffer vertical_framebuffer;
-    private Cogl.Framebuffer horizontal_framebuffer;
+    private Cogl.Framebuffer? source_framebuffer;
+    private Cogl.Framebuffer? vertical_framebuffer;
+    private Cogl.Framebuffer? horizontal_framebuffer;
     private Cogl.Pipeline? copy_pipeline;
     private Cogl.Pipeline? vertical_pipeline;
     private Cogl.Pipeline? horizontal_pipeline;
@@ -315,6 +315,20 @@ public class Gala.BackgroundBlurEffect : Clutter.Effect {
         return downscale_factor;
     }
 
+    /* Cogl would allocate at the first draw and carry on if that failed, which takes the compositor down. A size the
+     * GPU cannot make does happen: a client decides how big its window is. */
+    private static Cogl.Framebuffer? create_offscreen (Cogl.Texture texture) {
+        var framebuffer = new Cogl.Offscreen.with_texture (texture);
+        try {
+            framebuffer.allocate ();
+        } catch (Error e) {
+            debug ("BackgroundBlurEffect: no %dx%d buffer: %s", (int) texture.get_width (), (int) texture.get_height (), e.message);
+            return null;
+        }
+
+        return framebuffer;
+    }
+
     private void setup_projection_matrix (Cogl.Framebuffer framebuffer, float width, float height) {
         Graphene.Matrix projection = {};
         projection.init_translate ({ -width / 2.0f, -height / 2.0f, 0.0f });
@@ -340,22 +354,40 @@ public class Gala.BackgroundBlurEffect : Clutter.Effect {
 
         round_texture = new Cogl.Texture2D.with_size (ctx, new_width, new_height);
         round_pipeline.set_layer_texture (0, round_texture);
-        round_framebuffer = new Cogl.Offscreen.with_texture (round_texture);
+        round_framebuffer = create_offscreen (round_texture);
+        if (round_framebuffer == null) {
+            return false;
+        }
 
         setup_projection_matrix (round_framebuffer, new_width, new_height);
 
         var source_texture = new Cogl.Texture2D.with_size (ctx, new_width, new_height);
-        source_framebuffer = new Cogl.Offscreen.with_texture (source_texture);
+        source_framebuffer = create_offscreen (source_texture);
+        if (source_framebuffer == null) {
+            round_framebuffer = null;
+            return false;
+        }
+
         setup_projection_matrix (source_framebuffer, new_width, new_height);
         vertical_pipeline.set_layer_texture (0, source_texture);
 
         var vertical_texture = new Cogl.Texture2D.with_size (ctx, new_width, new_height);
-        vertical_framebuffer = new Cogl.Offscreen.with_texture (vertical_texture);
+        vertical_framebuffer = create_offscreen (vertical_texture);
+        if (vertical_framebuffer == null) {
+            round_framebuffer = null;
+            return false;
+        }
+
         setup_projection_matrix (vertical_framebuffer, new_width, new_height);
         horizontal_pipeline.set_layer_texture (0, vertical_texture);
 
         var horizontal_texture = new Cogl.Texture2D.with_size (ctx, new_width, new_height);
-        horizontal_framebuffer = new Cogl.Offscreen.with_texture (horizontal_texture);
+        horizontal_framebuffer = create_offscreen (horizontal_texture);
+        if (horizontal_framebuffer == null) {
+            round_framebuffer = null;
+            return false;
+        }
+
         setup_projection_matrix (horizontal_framebuffer, new_width, new_height);
         copy_pipeline.set_layer_texture (0, horizontal_texture);
 
@@ -378,7 +410,10 @@ public class Gala.BackgroundBlurEffect : Clutter.Effect {
         background_texture = new Cogl.Texture2D.with_size (ctx, width, height);
 
         background_pipeline.set_layer_texture (0, background_texture);
-        background_framebuffer = new Cogl.Offscreen.with_texture (background_texture);
+        background_framebuffer = create_offscreen (background_texture);
+        if (background_framebuffer == null) {
+            return false;
+        }
 
         setup_projection_matrix (background_framebuffer, width, height);
 
@@ -396,13 +431,20 @@ public class Gala.BackgroundBlurEffect : Clutter.Effect {
 
         var downscale_factor = calculate_downscale_factor (width, height, real_blur_radius);
 
-        var updated = update_rounded_fbo (width, height, downscale_factor) && update_background_fbo (width, height);
+        if (!update_rounded_fbo (width, height, downscale_factor) || !update_background_fbo (width, height)) {
+            // Not this size: forget the buffers, so the next one is tried afresh
+            texture_width = 0;
+            texture_height = 0;
+            round_framebuffer = null;
+            background_framebuffer = null;
+            return false;
+        }
 
         texture_width = width;
         texture_height = height;
         this.downscale_factor = downscale_factor;
 
-        return updated;
+        return true;
     }
 
     private Clutter.PaintNode create_blur_nodes (Clutter.PaintNode node) {

@@ -11,6 +11,7 @@ public class Gala.ShellEfficiencyTest : ShellTestCase {
         add_test ("titlebar-is-not-redrawn-by-moving", test_titlebar);
         add_test ("blur-is-forgotten-with-its-window", test_blur);
         add_test ("blur-keeps-its-buffers", test_blur_buffers);
+        add_test ("blur-too-big-for-the-gpu-does-not-crash", test_blur_too_big);
         add_test ("old-view-background-is-freed", test_view_background);
         add_test ("clipboard-png-does-not-block", test_encode);
     }
@@ -133,6 +134,26 @@ public class Gala.ShellEfficiencyTest : ShellTestCase {
         }
 
         return (pixel[0] + pixel[1] + pixel[2]) / 3;
+    }
+
+    /* The panel once asked to be about int.MAX wide while there was no monitor, and the compositor died of it */
+    private void test_blur_too_big () {
+        var effect = new BackgroundBlurEffect (24, 0, 1.0f);
+        var blurred = new Clutter.Actor ();
+        blurred.set_size (100000, 30);
+        blurred.add_effect (effect);
+        stage.add_child (blurred);
+        settle ();
+        brightness (10, 10);
+
+        // Still drawing, and blurring again once the size is sane
+        var built = effect.buffers_built;
+        blurred.set_size (200, 30);
+        settle ();
+        brightness (10, 10);
+        assert_cmpuint (effect.buffers_built, CompareOperator.EQ, built + 1);
+
+        blurred.destroy ();
     }
 
     private void test_blur_buffers () {

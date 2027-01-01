@@ -18,6 +18,12 @@ public class Gala.RemoteAccessManager : Object {
     // The RDP server's bus name while it has a client connected
     private string? remote_desktop_server = null;
     private uint remote_desktop_watch = 0;
+    // The client is Porthole's: someone at this computer's own keyboard or mouse locks the session, and the scale it
+    // chose for its monitor is kept
+    private bool porthole_client = false;
+    private uint local_input_filter = 0;
+
+    private const string PORTHOLE_AGENT = "/usr/libexec/orbylis-porthole-agent";
 
     [DBus (visible = false)]
     public RemoteAccessManager (WindowManagerGala wm) {
@@ -85,6 +91,87 @@ public class Gala.RemoteAccessManager : Object {
         }
     }
 
+    /**
+     * Called by Porthole's agent (Remote Control) when a viewer connects and leaves. The physical screens show nothing
+     * meanwhile, any use of this computer's own keyboard or mouse locks at once, and leaving locks. A viewer who gave
+     * the account's password finds the lock screen, as with Remote Desktop; a `trusted` one, a computer paired with this
+     * account, is let straight in. Only the agent may say which.
+     */
+    public async void set_porthole_client (bool connected, bool trusted, BusName sender) throws DBusError, IOError {
+        if (!connected) {
+            if (remote_desktop_server == sender) {
+                remote_desktop_left ();
+            }
+            return;
+        }
+
+        if (!yield is_porthole_agent (sender)) {
+            throw new DBusError.ACCESS_DENIED ("Only Remote Control may do that");
+        }
+        if (remote_desktop_server != null && remote_desktop_server != sender) {
+            throw new DBusError.FAILED ("Another remote desktop client is connected");
+        }
+        if (remote_desktop_server != null) {
+            return;
+        }
+        if (wm.screensaver == null) {
+            throw new DBusError.FAILED ("The screen cannot be locked");
+        }
+
+        remote_desktop_server = sender;
+        porthole_client = true;
+        remote_desktop_watch = Bus.watch_name (SESSION, sender, NONE, null, () => remote_desktop_left ());
+        set_remote_client_marker (true);
+
+        if (trusted) {
+            wm.screensaver.session_locker.unlock_for_trusted_client ();
+        } else {
+            lock_session ();
+        }
+        local_input_filter = Clutter.Event.add_filter (null, on_event);
+        show_only_virtual_monitors.begin ();
+    }
+
+    private async bool is_porthole_agent (BusName sender) {
+        try {
+            var bus = yield Bus.get (SESSION);
+            var reply = yield bus.call (
+                "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "GetConnectionUnixProcessID",
+                new Variant ("(s)", sender), new VariantType ("(u)"), NONE, -1
+            );
+            var pid = reply.get_child_value (0).get_uint32 ();
+            return FileUtils.read_link ("/proc/%u/exe".printf (pid)) == PORTHOLE_AGENT;
+        } catch (Error e) {
+            warning ("Could not tell who is asking: %s", e.message);
+            return false;
+        }
+    }
+
+    // Only a real device has a node: what a remote client types and points with is virtual
+    // Mutter passes no actor for events that are not on one
+    private bool on_event (Clutter.Event event, Clutter.Actor? event_actor) {
+        switch (event.get_type ()) {
+            case KEY_PRESS:
+            case BUTTON_PRESS:
+            case MOTION:
+            case SCROLL:
+            case TOUCH_BEGIN:
+                unowned var device = event.get_source_device ();
+                if (device != null && device.get_device_node () != null
+                    && wm.screensaver != null && !wm.screensaver.session_locker.is_locked) {
+                    Idle.add (() => {
+                        lock_session ();
+                        return Source.REMOVE;
+                    });
+                }
+                break;
+            default:
+                break;
+        }
+
+        return Clutter.EVENT_PROPAGATE;
+    }
+
     public bool get_remote_desktop_client () throws DBusError, IOError {
         return remote_desktop_server != null;
     }
@@ -117,6 +204,11 @@ public class Gala.RemoteAccessManager : Object {
         remote_desktop_server = null;
         Bus.unwatch_name (remote_desktop_watch);
         set_remote_client_marker (false);
+        porthole_client = false;
+        if (local_input_filter != 0) {
+            Clutter.Event.remove_filter (local_input_filter);
+            local_input_filter = 0;
+        }
         // Mutter brings the usual layout back by itself once the virtual monitor is gone
         lock_session ();
     }
@@ -172,11 +264,22 @@ public class Gala.RemoteAccessManager : Object {
                     continue;
                 }
 
+                var scale = 1.0;
+                if (porthole_client) {
+                    foreach (var logical_monitor in state.get_child_value (2)) {
+                        foreach (var spec in logical_monitor.get_child_value (5)) {
+                            if (spec.get_child_value (0).get_string () == connector) {
+                                scale = logical_monitor.get_child_value (2).get_double ();
+                            }
+                        }
+                    }
+                }
+
                 var monitors = new VariantBuilder (new VariantType ("a(ssa{sv})"));
                 monitors.add ("(ss@a{sv})", connector, mode_id, new Variant.array (new VariantType ("{sv}"), {}));
-                logical.add ("(iidub@a(ssa{sv}))", x, 0, 1.0, 0u, !found, monitors.end ());
+                logical.add ("(iidub@a(ssa{sv}))", x, 0, scale, 0u, !found, monitors.end ());
                 found = true;
-                x += width;
+                x += (int) Math.round (width / scale);
             }
 
             foreach (var logical_monitor in state.get_child_value (2)) {
