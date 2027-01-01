@@ -11,6 +11,9 @@
 [DBus (name="org.orbylis.gala.RemoteAccess")]
 public class Gala.RemoteAccessManager : Object {
     public signal void active_changed (bool active);
+    // Someone used this computer's own keyboard or mouse while Porthole's viewer was here: its session is to end,
+    // which is what brings the physical screens back
+    public signal void porthole_local_input ();
 
     private GenericArray<Meta.RemoteAccessHandle> handles = new GenericArray<Meta.RemoteAccessHandle> ();
 
@@ -22,11 +25,16 @@ public class Gala.RemoteAccessManager : Object {
     // chose for its monitor is kept
     private bool porthole_client = false;
     private uint local_input_filter = 0;
+    private bool local_input_told = false;
 
     // The one program that may speak for Porthole. Not settable over D-Bus; the tests, which run the shell inside
     // their own process, name themselves.
     [DBus (visible = false)]
     public static string porthole_agent = "/usr/libexec/orbylis-porthole-agent";
+
+    // For the tests, which have no input device of their own: what they type counts as typed here
+    [DBus (visible = false)]
+    public static bool all_input_is_local = false;
 
     [DBus (visible = false)]
     public RemoteAccessManager (WindowManagerGala wm) {
@@ -96,7 +104,8 @@ public class Gala.RemoteAccessManager : Object {
 
     /**
      * Called by Porthole's agent (Remote Control) when a viewer connects and leaves. The physical screens show nothing
-     * meanwhile, any use of this computer's own keyboard or mouse locks at once, and leaving locks. A viewer who gave
+     * meanwhile, any use of this computer's own keyboard or mouse locks at once and asks the agent to end the session,
+     * and leaving locks. A viewer who gave
      * the account's password finds the lock screen, as with Remote Desktop; a `trusted` one, a computer paired with this
      * account, is let straight in. Only the agent may say which.
      */
@@ -131,6 +140,7 @@ public class Gala.RemoteAccessManager : Object {
         } else {
             lock_session ();
         }
+        local_input_told = false;
         local_input_filter = Clutter.Event.add_filter (null, on_event);
         show_only_virtual_monitors.begin ();
     }
@@ -160,10 +170,13 @@ public class Gala.RemoteAccessManager : Object {
             case SCROLL:
             case TOUCH_BEGIN:
                 unowned var device = event.get_source_device ();
-                if (device != null && device.get_device_node () != null
-                    && wm.screensaver != null && !wm.screensaver.session_locker.is_locked) {
+                if (device != null && (all_input_is_local || device.get_device_node () != null) && !local_input_told) {
+                    local_input_told = true;
                     Idle.add (() => {
-                        lock_session ();
+                        if (wm.screensaver != null && !wm.screensaver.session_locker.is_locked) {
+                            lock_session ();
+                        }
+                        porthole_local_input ();
                         return Source.REMOVE;
                     });
                 }
