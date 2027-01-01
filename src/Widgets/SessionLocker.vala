@@ -289,6 +289,14 @@ public class Gala.SessionLocker : Clutter.Actor {
     }
 
     // Shows the lock screen's password prompt without waiting for input
+    // For a computer paired with this account, whose SSH key has already said who is there
+    public void unlock_for_trusted_client () {
+        if (is_locked || in_greeter) {
+            deactivate (false);
+            in_greeter = false;
+        }
+    }
+
     public void wake () {
         on_user_became_active ();
     }
