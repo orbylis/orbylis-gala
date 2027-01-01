@@ -23,7 +23,10 @@ public class Gala.RemoteAccessManager : Object {
     private bool porthole_client = false;
     private uint local_input_filter = 0;
 
-    private const string PORTHOLE_AGENT = "/usr/libexec/orbylis-porthole-agent";
+    // The one program that may speak for Porthole. Not settable over D-Bus; the tests, which run the shell inside
+    // their own process, name themselves.
+    [DBus (visible = false)]
+    public static string porthole_agent = "/usr/libexec/orbylis-porthole-agent";
 
     [DBus (visible = false)]
     public RemoteAccessManager (WindowManagerGala wm) {
@@ -140,7 +143,7 @@ public class Gala.RemoteAccessManager : Object {
                 new Variant ("(s)", sender), new VariantType ("(u)"), NONE, -1
             );
             var pid = reply.get_child_value (0).get_uint32 ();
-            return FileUtils.read_link ("/proc/%u/exe".printf (pid)) == PORTHOLE_AGENT;
+            return FileUtils.read_link ("/proc/%u/exe".printf (pid)) == porthole_agent;
         } catch (Error e) {
             warning ("Could not tell who is asking: %s", e.message);
             return false;
