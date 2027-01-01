@@ -76,8 +76,14 @@ public class Gala.PanelWindow : ShellWindow, RootTarget {
         Object (wm: wm, window: window, anchor: anchor, layer_shell: layer_shell);
     }
 
+    ~PanelWindow () {
+        workspace_hide_tracker?.stop ();
+    }
+
     construct {
         window.unmanaging.connect (() => {
+            workspace_hide_tracker?.stop ();
+
             var changed = window_struts.remove (window);
             changed = struts_suspended_by.remove (window) || changed;
             if (changed) {

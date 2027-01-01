@@ -78,6 +78,19 @@ public class Gala.WorkspaceHideTracker : Object {
     }
 
     /**
+     * For an owner that is going away: the function it gave is not called again. Without this, a recalculation queued
+     * for the next frame outlives the owner and crashes the shell (a panel removed as the displays change).
+     */
+    public void stop () {
+        compute_func = null;
+
+        if (recalculate_later != 0) {
+            display.get_compositor ().get_laters ().remove (recalculate_later);
+            recalculate_later = 0;
+        }
+    }
+
+    /**
      * Updates progress, it will do nothing if update_type is COMMIT or action is not SWITCH_WORKSPACE.
      */
     public void update (GestureTarget.UpdateType update_type, GestureAction action, double progress) {
