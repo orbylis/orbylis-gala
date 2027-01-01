@@ -43,6 +43,7 @@ public class Gala.ShellSessionTest : ShellTestCase {
         add_test ("lock-and-unlock", test_lock);
         add_test ("idle-suspend-and-logind", test_idle);
         add_test ("remote-desktop-client", test_remote_access);
+        add_test ("porthole-client", test_porthole_client);
         add_test ("logout-dialog", test_end_session);
     }
 
@@ -273,6 +274,79 @@ public class Gala.ShellSessionTest : ShellTestCase {
         // The mark is taken away as the server is noticed to be gone
         wait_for (() => !FileUtils.test (marker, FileTest.EXISTS));
         assert_false (remote_flag ("GetRemoteDesktopClient"));
+    }
+
+    private void porthole (bool connected, bool trusted, out string? error_message = null) {
+        remote ("SetPortholeClient", new Variant ("(bb)", connected, trusted), out error_message);
+    }
+
+    private void unlock () {
+        emit_system_signal (SESSION_PATH, "org.freedesktop.login1.Session", "Unlock");
+        wait_for (() => !locker.is_locked && !locker.in_greeter);
+    }
+
+    private void test_porthole_client () {
+        var marker = Path.build_filename (Environment.get_user_runtime_dir (), "orbylis-remote-client");
+        var installed = RemoteAccessManager.porthole_agent;
+
+        // Only Remote Control's own agent may ask, whoever it says to trust
+        string? error_message;
+        porthole (true, true, out error_message);
+        assert_true ("Only Remote Control" in error_message);
+        assert_false (remote_flag ("GetRemoteDesktopClient"));
+
+        try {
+            RemoteAccessManager.porthole_agent = FileUtils.read_link ("/proc/self/exe");
+        } catch (Error e) {
+            assert_no_error (e);
+        }
+
+        // A viewer who gave a password finds the lock screen
+        porthole (true, false);
+        assert_true (remote_flag ("GetRemoteDesktopClient"));
+        assert_true (remote_flag ("GetLocked"));
+        assert_true (FileUtils.test (marker, FileTest.EXISTS));
+        wait_for (() => locker.in_greeter);
+        porthole (true, false);
+        porthole (false, false);
+        assert_false (remote_flag ("GetRemoteDesktopClient"));
+        assert_true (remote_flag ("GetLocked"));
+
+        // A paired computer is let straight in, and what it types does not lock: only this computer's own devices do
+        porthole (true, true);
+        wait_for (() => !locker.is_locked && !locker.in_greeter);
+        press ({ Clutter.Key.space });
+        settle ();
+        assert_false (remote_flag ("GetLocked"));
+        porthole (false, false);
+        assert_true (remote_flag ("GetLocked"));
+        assert_false (FileUtils.test (marker, FileTest.EXISTS));
+        unlock ();
+
+        // Not while another remote desktop client is there
+        try {
+            var other = new DBusConnection.for_address_sync (
+                Environment.get_variable ("DBUS_SESSION_BUS_ADDRESS"),
+                DBusConnectionFlags.AUTHENTICATION_CLIENT | DBusConnectionFlags.MESSAGE_BUS_CONNECTION);
+            var connected = false;
+            other.call.begin (
+                "org.orbylis.gala", "/org/orbylis/gala/RemoteAccess", "org.orbylis.gala.RemoteAccess",
+                "SetRemoteDesktopClient", new Variant ("(b)", true), null, DBusCallFlags.NONE, -1, null,
+                () => { connected = true; });
+            wait_for (() => connected);
+            porthole (true, true, out error_message);
+            assert_true ("Another remote desktop client" in error_message);
+            // And leaving does not turn away someone else's
+            porthole (false, false);
+            assert_true (remote_flag ("GetRemoteDesktopClient"));
+            other.close_sync ();
+        } catch (Error e) {
+            assert_no_error (e);
+        }
+        wait_for (() => !remote_flag ("GetRemoteDesktopClient"));
+        unlock ();
+
+        RemoteAccessManager.porthole_agent = installed;
     }
 
     private void test_end_session () {
