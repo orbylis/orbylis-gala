@@ -1588,7 +1588,41 @@ namespace Gala {
             layout_manager.pointer_locator.show_ripple ();
         }
 
+        // Orbylis Desktop: locked, or the login screen, where whoever is at the keyboard has not signed in
+        public bool is_secured () {
+            if (SessionSettings.is_greeter ()) {
+                return true;
+            }
+
+            unowned var locker = layout_manager.session_locker;
+            return locker.is_locked || locker.in_greeter;
+        }
+
+        /* Orbylis Desktop: while secured, keys do nothing unless listed here. Keys other programs grabbed pass: DBusAccelerator
+           reports those only if the program asked for them on the lock or login screen (the media keys do). */
+        private static bool allowed_while_secured (Meta.KeyBinding binding) {
+            if (Meta.Prefs.get_keybinding_action (binding.get_name ()) == Meta.KeyBindingAction.LOCATE_POINTER_KEY) {
+                return true;
+            }
+
+            unowned var name = binding.get_name ();
+            switch (name) {
+                case "zoom-in":
+                case "zoom-out":
+                case "switch-input-source":
+                case "switch-input-source-backward":
+                    return true;
+                default:
+                    // The other virtual consoles ask for their own password
+                    return name.has_prefix ("switch-to-session-") || name.has_prefix ("external-grab-");
+            }
+        }
+
         public override bool keybinding_filter (Meta.KeyBinding binding) {
+            if (is_secured () && !allowed_while_secured (binding)) {
+                return true;
+            }
+
             if (!is_modal ()) {
                 return false;
             }

@@ -90,7 +90,7 @@ public class Gala.DBus {
             SESSION, "org.gnome.Shell", NONE, null,
             (connection, name) => {
                 try {
-                    connection.register_object ("/org/gnome/Shell", new DBusAccelerator (wm.get_display (), notifications_manager));
+                    connection.register_object ("/org/gnome/Shell", new DBusAccelerator (wm.get_display (), notifications_manager, wm.is_secured));
                     connection.register_object ("/org/gnome/Shell/Screenshot", screenshot_manager);
                 } catch (Error e) {
                     warning (e.message);

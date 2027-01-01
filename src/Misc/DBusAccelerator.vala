@@ -70,11 +70,16 @@ public class Gala.DBusAccelerator {
     // Downstream only. Removal condition: drop if elementary/gala emits AcceleratorDeactivated itself.
     public signal void accelerator_deactivated (uint action, GLib.HashTable<string, Variant> parameters);
 
+    // Orbylis Desktop: whether the screen is locked or this is the login screen
+    public delegate bool SecuredFunc ();
+
     private Meta.Display display;
+    private unowned SecuredFunc is_secured;
     private NotificationsManager notifications_manager;
     private GLib.HashTable<unowned string, GrabbedAccelerator> grabbed_accelerators;
 
-    public DBusAccelerator (Meta.Display _display, NotificationsManager _notifications_manager) {
+    public DBusAccelerator (Meta.Display _display, NotificationsManager _notifications_manager, SecuredFunc _is_secured) {
+        is_secured = _is_secured;
         display = _display;
         notifications_manager = _notifications_manager;
         grabbed_accelerators = new HashTable<unowned string, GrabbedAccelerator> (str_hash, str_equal);
@@ -83,7 +88,7 @@ public class Gala.DBusAccelerator {
     }
 
     private void on_accelerator_activated (uint action, Clutter.InputDevice device, uint timestamp) {
-        if (action_is_grabbed (action)) {
+        if (may_report (action)) {
             accelerator_activated (action, build_parameters (device, timestamp));
         }
     }
@@ -92,6 +97,18 @@ public class Gala.DBusAccelerator {
         if (action_is_grabbed (action)) {
             accelerator_deactivated (action, build_parameters (device, timestamp));
         }
+    }
+
+    // Orbylis Desktop: while secured, only keys grabbed for the lock or login screen. Releases are always reported, so that a
+    // key held while locking does not stay down for whoever grabbed it.
+    private bool may_report (uint action) {
+        foreach (unowned GrabbedAccelerator accel in grabbed_accelerators.get_values ()) {
+            if (accel.action == action) {
+                return !is_secured () || (accel.flags & (ActionMode.LOCK_SCREEN | ActionMode.UNLOCK_SCREEN)) != 0;
+            }
+        }
+
+        return false;
     }
 
     private bool action_is_grabbed (uint action) {

@@ -41,6 +41,7 @@ public class Gala.ShellSessionTest : ShellTestCase {
     construct {
         add_test ("frame-covers-the-start-of-the-session", test_afterimage);
         add_test ("lock-and-unlock", test_lock);
+        add_test ("keys-while-locked", test_locked_keys);
         add_test ("idle-suspend-and-logind", test_idle);
         add_test ("remote-desktop-client", test_remote_access);
         add_test ("porthole-client", test_porthole_client);
@@ -190,6 +191,64 @@ public class Gala.ShellSessionTest : ShellTestCase {
         // The settings outlive the test
         new GLib.Settings ("org.gnome.desktop.lockdown").reset ("disable-lock-screen");
         new GLib.Settings ("org.gnome.desktop.screensaver").reset ("lock-enabled");
+    }
+
+    // Orbylis Desktop: a locked screen runs nothing, whether the key is the window manager's or a program's
+    private void test_locked_keys () {
+        var marker = Path.build_filename (private_root, "ran-while-locked");
+        new GLib.Settings ("org.orbylis.desktop.wm.behavior").set_string ("terminal-action", "touch " + marker);
+        var bindings = new GLib.Settings ("org.orbylis.desktop.wm.keybindings");
+        bindings.set_strv ("terminal", { "<Control><Shift>F8" });
+
+        var activated = new GenericArray<uint> ();
+        DBusConnection connection = null;
+        try {
+            connection = Bus.get_sync (BusType.SESSION);
+        } catch (Error e) {
+            assert_no_error (e);
+        }
+        connection.signal_subscribe (null, "org.gnome.Shell", "AcceleratorActivated", null, null, DBusSignalFlags.NONE,
+            (c, sender, path, iface, name, parameters) => activated.add (parameters.get_child_value (0).get_uint32 ()));
+
+        // An app's shortcut, and a media key, which is asked for on the lock screen too
+        var shortcut = grab ("<Control><Shift>F9", Gala.DBusAccelerator.ActionMode.NORMAL);
+        var media = grab ("<Control><Shift>F10", Gala.DBusAccelerator.ActionMode.NORMAL | Gala.DBusAccelerator.ActionMode.LOCK_SCREEN);
+
+        var terminal_keys = new uint[] { Clutter.Key.Control_L, Clutter.Key.Shift_L, Clutter.Key.F8 };
+        var shortcut_keys = new uint[] { Clutter.Key.Control_L, Clutter.Key.Shift_L, Clutter.Key.F9 };
+        var media_keys = new uint[] { Clutter.Key.Control_L, Clutter.Key.Shift_L, Clutter.Key.F10 };
+
+        // Unlocked, all three work
+        press (terminal_keys);
+        press (shortcut_keys);
+        press (media_keys);
+        wait_for (() => activated.length == 2 && FileUtils.test (marker, FileTest.EXISTS));
+        assert_cmpint (FileUtils.unlink (marker), CompareOperator.EQ, 0);
+
+        screensaver ("Lock");
+        wait_for (() => locker.active);
+        press (terminal_keys);
+        press (shortcut_keys);
+        press (media_keys);
+        settle ();
+        sleep (200);
+        assert_false (FileUtils.test (marker, FileTest.EXISTS));
+        assert_cmpint (activated.length, CompareOperator.EQ, 3);
+        assert_cmpuint (activated[2], CompareOperator.EQ, media);
+        assert_cmpuint (shortcut, CompareOperator.NE, media);
+
+        emit_system_signal (SESSION_PATH, "org.freedesktop.login1.Session", "Unlock");
+        wait_for (() => !locker.is_locked && !locker.in_greeter);
+        bindings.reset ("terminal");
+        new GLib.Settings ("org.orbylis.desktop.wm.behavior").reset ("terminal-action");
+    }
+
+    private uint grab (string accelerator, Gala.DBusAccelerator.ActionMode modes) {
+        string? error_message;
+        var reply = call ("org.gnome.Shell", "/org/gnome/Shell", "org.gnome.Shell.GrabAccelerator",
+            new Variant ("(suu)", accelerator, (uint) modes, (uint) Meta.KeyBindingFlags.NONE), out error_message);
+        assert_null (error_message);
+        return reply.get_child_value (0).get_uint32 ();
     }
 
     private void test_idle () {
